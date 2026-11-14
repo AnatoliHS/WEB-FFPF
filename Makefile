@@ -1,7 +1,7 @@
 help: 
 	#########################################################################################
 	#                                                                                       #                                             
-	#                               @Startr/WEB-11ty Makefile                               #
+	#                               FFPF website Makefile                                   #
 	#                                                                                       #
 	#  This is the default make command. It will show you all the available make commands	#
 	#  If you haven't already we start by installing the development environment            #

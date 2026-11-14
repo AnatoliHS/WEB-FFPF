@@ -1,0 +1,299 @@
+---
+title: The Freedom from Poverty Foundation
+description: The Freedom from Poverty Foundation is a Montreal-based non-profit breaking the cycle of poverty in India through surgical and dental camps, education and community programs, powered by volunteers since 1988.
+alt: /fr/
+pageClass: home
+extraCss: /assets/css/v2.css
+extraJs: /assets/js/v2.js
+---
+{%- from "macros.njk" import video -%}
+{%- from "icons.njk" import icon -%}
+{%- set L = i18n[lang] -%}
+{%- set S = stats[lang] -%}
+
+<!-- ═════ Hero ═════ -->
+<header class="v2-hero" aria-labelledby="v2-title">
+  <div class="v2-hero__panel">
+    <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i><i class="v2-orb v2-orb--deep"></i></div>
+
+    <p class="v2-eyebrow v2-in" style="--d:.1s"><span class="v2-dot"></span>Since 1988 · Montreal <span class="v2-arrow">→</span> Jamkhed, India</p>
+
+    <h1 class="v2-hero__title" id="v2-title" aria-label="Breaking the cycle of poverty for the most disadvantaged.">
+      <span aria-hidden="true">
+        <span class="v2-line"><span class="v2-w" style="--d:.15s">Breaking</span> <span class="v2-w" style="--d:.22s">the</span> <span class="v2-w" style="--d:.3s">cycle</span> <span class="v2-w v2-pill" style="--d:.36s">{% img "home/hero-surgery.webp", "", "240px", "", "eager", [480] %}</span></span>
+        <span class="v2-line"><span class="v2-w" style="--d:.44s">of</span> <span class="v2-w" style="--d:.5s"><em>poverty</em></span> <span class="v2-w v2-chip" style="--d:.58s">{{ icon("heart") }}</span> <span class="v2-w" style="--d:.64s">for</span> <span class="v2-w" style="--d:.7s">the</span></span>
+        <span class="v2-line"><span class="v2-w" style="--d:.78s">most</span> <span class="v2-w" style="--d:.86s">disadvantaged.</span></span>
+      </span>
+    </h1>
+
+    <div class="v2-hero__foot">
+      <p class="v2-hero__deck v2-in" style="--d:1.05s">We transform lives through access to education and healthcare, with surgical and dental camps run by volunteer doctors, nurses and therapists.</p>
+      <div class="v2-hero__cta v2-in" style="--d:1.15s">
+        <a class="v2-btn v2-btn--red" href="{{ site.donate }}" rel="noopener">Make a donation <i>{{ icon("heart") }}</i></a>
+        <a class="v2-btn v2-btn--glass" href="/mission/">See our camps <i>→</i></a>
+      </div>
+    </div>
+
+    <a class="v2-notch" href="#v2-why" aria-label="Scroll to the next section"><span class="v2-notch__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+  </div>
+</header>
+
+<!-- ═════ Why we exist ═════ -->
+<section class="v2-sec v2-manifesto" id="v2-why" aria-labelledby="v2-why-title">
+  <div class="v2-wrap v2-split">
+    <div class="v2-label reveal"><span>01</span><h2 id="v2-why-title">Why we exist</h2></div>
+    <div>
+      <p class="v2-fill" data-fill>The Freedom from Poverty Foundation is a non-profit committed to breaking the cycle of poverty. Through medical, educational and community-based initiatives, we empower families to create opportunities for <em>sustainable growth</em> and <em>independence</em>.</p>
+      <div class="v2-manifesto__foot reveal">
+        <div class="v2-faces" aria-hidden="true">
+          <span>{% img "involve/volunteer-student.webp", "", "56px", "", "lazy", [160] %}</span>
+          <span>{% img "involve/volunteer-nurses.jpg", "", "56px", "", "lazy", [160] %}</span>
+          <span>{% img "about/community.webp", "", "56px", "", "lazy", [160] %}</span>
+        </div>
+        <p>Powered by doctors, nurses, therapists, students and experts from many fields, giving their time since 1988.</p>
+        <a class="v2-link" href="/about-us/">Our story <i>→</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ What we do ═════ -->
+<section class="v2-sheet v2-sheet--ink" aria-labelledby="v2-do-title">
+  <div class="v2-glow v2-glow--soft" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i></div>
+  <div class="v2-wrap">
+    <div class="v2-head">
+      <div class="v2-label reveal"><span>02</span><span>What we do</span></div>
+      <h2 class="v2-h2 reveal" id="v2-do-title">Care beyond boundaries, <em>hope</em> within reach.</h2>
+    </div>
+
+    <div class="v2-svc">
+      <div class="v2-svc__media" aria-hidden="true">
+        <figure class="is-active" data-key="0">{% img "camps/surgical-camp.webp", "", "(min-width: 1000px) 40vw, 1px", "", "eager", [800, 1400] %}</figure>
+        <figure data-key="1">{% img "camps/dental-camp.webp", "", "(min-width: 1000px) 40vw, 1px", "", "eager", [800, 1400] %}</figure>
+        <figure data-key="2">{% img "about/school-students.webp", "", "(min-width: 1000px) 40vw, 1px", "", "eager", [800, 1400] %}</figure>
+        <figure data-key="3">{% img "about/ffpt-blankets.webp", "", "(min-width: 1000px) 40vw, 1px", "", "eager", [800, 1400] %}</figure>
+        <span class="v2-svc__count"><b>01</b> / 04</span>
+      </div>
+      <ol class="v2-svc__list" role="list">
+        <li><a class="v2-svc__row is-active" data-key="0" href="/mission/#camps-2024">
+          <span class="v2-svc__n">01</span>
+          <span class="v2-svc__thumb">{% img "camps/surgical-camp.webp", "", "120px", "", "lazy", [320] %}</span>
+          <span class="v2-svc__body"><h3>Surgical camps</h3><p>Orthopedic and reconstructive surgery that restores function, so people can work again.</p></span>
+          <span class="v2-svc__go">→</span>
+        </a></li>
+        <li><a class="v2-svc__row" data-key="1" href="/mission/#camps-2025">
+          <span class="v2-svc__n">02</span>
+          <span class="v2-svc__thumb">{% img "camps/dental-camp.webp", "", "120px", "", "lazy", [320] %}</span>
+          <span class="v2-svc__body"><h3>Dental camps</h3><p>Expert dental care, prevention and education, with every patient leaving with a dental kit.</p></span>
+          <span class="v2-svc__go">→</span>
+        </a></li>
+        <li><a class="v2-svc__row" data-key="2" href="/about-us/#humble">
+          <span class="v2-svc__n">03</span>
+          <span class="v2-svc__thumb">{% img "about/school-students.webp", "", "120px", "", "lazy", [320] %}</span>
+          <span class="v2-svc__body"><h3>Education</h3><p>Where it began: supporting Devi Sringar Mati Inter College in Azamgarh, Uttar Pradesh.</p></span>
+          <span class="v2-svc__go">→</span>
+        </a></li>
+        <li><a class="v2-svc__row" data-key="3" href="/about-us/#partner">
+          <span class="v2-svc__n">04</span>
+          <span class="v2-svc__thumb">{% img "about/ffpt-blankets.webp", "", "120px", "", "lazy", [320] %}</span>
+          <span class="v2-svc__body"><h3>Community relief</h3><p>Food, blanket and COVID-19 kit drives in Lucknow through the Freedom From Poverty Trust.</p></span>
+          <span class="v2-svc__go">→</span>
+        </a></li>
+      </ol>
+    </div>
+    <div class="v2-more reveal"><a class="v2-btn v2-btn--glass" href="/mission/">All camps since 2009 <i>→</i></a></div>
+  </div>
+</section>
+
+<!-- ═════ By the numbers: bento ═════ -->
+<section class="v2-sec v2-impact" aria-labelledby="v2-num-title">
+  <div class="v2-wrap">
+    <div class="v2-head v2-head--row">
+      <div>
+        <div class="v2-label reveal"><span>03</span><span>{{ S.title }}</span></div>
+        <h2 class="v2-h2 reveal" id="v2-num-title">From one school to <em>thousands</em> of patients.</h2>
+      </div>
+      <p class="v2-lead reveal">{{ S.lead | safe }}</p>
+    </div>
+    {%- set it0 = S.items[0] %}{% set it1 = S.items[1] %}{% set it2 = S.items[2] %}{% set it3 = S.items[3] %}
+    <div class="v2-bento">
+      <article class="v2-tile v2-tile--paper reveal" style="grid-area:a">
+        <span class="v2-tile__shape v2-tile__shape--ring" aria-hidden="true"></span>
+        <div class="v2-tile__num">{% set it = it0 %}{% include "partials/stat-num.njk" %}</div>
+        <p class="v2-tile__label">{{ it0.label }}</p>
+      </article>
+      <article class="v2-tile v2-tile--ink reveal" data-delay="1" style="grid-area:c">
+        <span class="v2-tile__when">{{ it1.when }}</span>
+        <span class="v2-tile__shape v2-tile__shape--stack" aria-hidden="true"></span>
+        <div class="v2-tile__num v2-tile__num--xl">{% set it = it1 %}{% include "partials/stat-num.njk" %}</div>
+        <p class="v2-tile__label">{{ it1.label }}<small>{{ it1.detail }}</small></p>
+      </article>
+      <figure class="v2-tile v2-tile--photo reveal" data-delay="2" style="grid-area:b">
+        {% img "camps/hand-surgery.webp", "A volunteer surgeon during a hand operation", "(min-width: 1000px) 25vw, 100vw", "", "lazy", [800, 1200] %}
+        <figcaption>Julia Hospital, Jamkhed</figcaption>
+      </figure>
+      <article class="v2-tile v2-tile--mint reveal" style="grid-area:d">
+        <span class="v2-tile__when">{{ it2.when }}</span>
+        <div class="v2-tile__num">{% set it = it2 %}{% include "partials/stat-num.njk" %}</div>
+        <p class="v2-tile__label">{{ it2.label }}</p>
+      </article>
+      <article class="v2-tile v2-tile--red reveal" data-delay="1" style="grid-area:e">
+        <span class="v2-tile__when">{{ it3.when }}</span>
+        <span class="v2-tile__shape v2-tile__shape--star" aria-hidden="true"></span>
+        <div class="v2-tile__num">{% set it = it3 %}{% include "partials/stat-num.njk" %}</div>
+        <p class="v2-tile__label">{{ it3.label }}</p>
+      </article>
+      <a class="v2-tile v2-tile--paper v2-tile--link reveal" data-delay="2" style="grid-area:f" href="/get-involved/#volunteer">
+        <span class="v2-tile__icon">{{ icon("users") }}</span>
+        <p class="v2-tile__big">Run entirely by <em>volunteers</em>.</p>
+        <span class="v2-link">Join them <i>→</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Why give with us ═════ -->
+<section class="v2-sheet v2-sheet--ink v2-why" aria-labelledby="v2-give-title">
+  <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i></div>
+  <div class="v2-wrap v2-why__grid">
+    <div class="v2-why__side">
+      <div class="v2-label reveal"><span>04</span><span>Why give with us</span></div>
+      <h2 class="v2-h2 reveal" id="v2-give-title">Your gift goes <em>straight</em> to care.</h2>
+    </div>
+    <div class="v2-acc" data-acc>
+      <div class="v2-acc__item is-open">
+        <h3><button type="button" aria-expanded="true" aria-controls="acc-1" id="acc-1-btn">Run entirely by volunteers<i aria-hidden="true"></i></button></h3>
+        <div class="v2-acc__panel" id="acc-1" role="region" aria-labelledby="acc-1-btn"><div><p>Doctors, nurses, occupational therapists, public health professionals, accountants and students share their time and skills, so donations fund care rather than overhead.</p></div></div>
+      </div>
+      <div class="v2-acc__item">
+        <h3><button type="button" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn">Every dollar reaches the field<i aria-hidden="true"></i></button></h3>
+        <div class="v2-acc__panel" id="acc-2" role="region" aria-labelledby="acc-2-btn"><div><p>{{ L.donatePitch }}</p></div></div>
+      </div>
+      <div class="v2-acc__item">
+        <h3><button type="button" aria-expanded="false" aria-controls="acc-3" id="acc-3-btn">A trusted partner on the ground<i aria-hidden="true"></i></button></h3>
+        <div class="v2-acc__panel" id="acc-3" role="region" aria-labelledby="acc-3-btn"><div><p>Since 2009 we have worked with the Comprehensive Rural Health Project in Jamkhed, Maharashtra, which has served the most disadvantaged for over 45 years.</p></div></div>
+      </div>
+      <div class="v2-acc__item">
+        <h3><button type="button" aria-expanded="false" aria-controls="acc-4" id="acc-4-btn">A registered Canadian charity<i aria-hidden="true"></i></button></h3>
+        <div class="v2-acc__panel" id="acc-4" role="region" aria-labelledby="acc-4-btn"><div><p>{{ L.taxReceipt }} Charitable registration {{ site.cra }}.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Gala ═════ -->
+<section class="v2-sec v2-gala" aria-labelledby="v2-gala-title">
+  <div class="v2-wrap v2-gala__grid">
+    <button class="v2-gala__poster reveal" data-lightbox="gala-v2" data-full="{% imgUrl 'gala/gala-01.jpg', 1600 %}" data-alt="27th Annual Gala poster">
+      {% img "gala/gala-01.jpg", "27th Annual Gala poster — 14 November 2026, Le Châteaubriand", "(min-width: 900px) 34vw, 100vw" %}
+    </button>
+    <div class="v2-gala__body">
+      <div class="v2-label reveal"><span>05</span><span>Fundraising dinner</span></div>
+      <h2 class="v2-h2 reveal" id="v2-gala-title">The <em>27th</em> Annual Gala.</h2>
+      <p class="v2-lead reveal">An evening of regional cuisine, an open bar and dancing, and every contribution goes directly to future surgical and dental camps.</p>
+      <dl class="v2-facts reveal">
+        <div><dt>Date</dt><dd>14 Nov 2026<span>Saturday, 6:00 pm</span></dd></div>
+        <div><dt>Venue</dt><dd>Le Châteaubriand<span>Montreal, QC</span></dd></div>
+        <div><dt>Tickets</dt><dd>$150<span>or $1,500 for a table of 10</span></dd></div>
+      </dl>
+      <div class="v2-row reveal">
+        <a class="v2-btn v2-btn--ink" href="/2026/">See the gala <i>→</i></a>
+        <a class="v2-btn v2-btn--line" href="{{ site.gala.ticketsForm }}" rel="noopener">Ask for tickets</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Films ═════ -->
+<section class="v2-sheet v2-sheet--sage" aria-labelledby="v2-film-title">
+  <div class="v2-wrap">
+    <div class="v2-head v2-head--row">
+      <div>
+        <div class="v2-label reveal"><span>06</span><span>In the field</span></div>
+        <h2 class="v2-h2 reveal" id="v2-film-title">See the work in <em>Jamkhed</em>.</h2>
+      </div>
+      <a class="v2-link reveal" href="{{ site.social.youtube }}" rel="noopener">More on YouTube <i>→</i></a>
+    </div>
+    <div class="v2-films">
+      {{ video("A27rvYR7Hhw", "FFPF — Jamkhed, a film by Jonathan Gaudreau", lang, "reveal v2-films__main") }}
+      {{ video("gFpUSJaBuTY", "FFPF — Jamkhed", lang, "reveal") }}
+      {{ video("uJoRZuKY3xE", "FFPF Gala Dinner 2024 — 25th anniversary", lang, "reveal") }}
+      {{ video("Hi8ovRWdaOY", "Dr. S. D. Dwivedi × Relief Foundation app launch", lang, "reveal") }}
+    </div>
+  </div>
+</section>
+
+<!-- ═════ News ═════ -->
+<section class="v2-sec" aria-labelledby="v2-news-title">
+  <div class="v2-wrap">
+    <div class="v2-head v2-head--row">
+      <div>
+        <div class="v2-label reveal"><span>07</span><span>{{ L.news }}</span></div>
+        <h2 class="v2-h2 reveal" id="v2-news-title">Notes from the <em>field</em>.</h2>
+      </div>
+      <a class="v2-link reveal" href="/news/">{{ L.allNews }} <i>→</i></a>
+    </div>
+    <div class="v2-news">
+      {%- asyncEach post in collections.news_en | limit(3) %}
+      <a class="v2-post reveal" data-delay="{{ loop.index0 }}" href="{{ post.url }}">
+        <div class="v2-post__img">
+          {%- if post.data.cover %}{% img post.data.cover, "", "(min-width: 1000px) 33vw, 100vw" %}
+          {%- elif post.data.video %}<img src="/assets/video/{{ post.data.video }}.jpg" alt="" loading="lazy" decoding="async">
+          {%- else %}<span class="v2-post__ph">{{ post.date | year }}</span>{% endif %}
+        </div>
+        <span class="v2-post__meta">{{ post.date | date(lang, L.dateFmt) }}{% if post.data.kind %} · {{ post.data.kind }}{% endif %}</span>
+        <h3>{{ post.data.title }}</h3>
+        <span class="v2-link">{{ L.readStory }} <i>→</i></span>
+      </a>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Get involved ═════ -->
+<section class="v2-sec v2-sec--tight" aria-labelledby="v2-help-title">
+  <div class="v2-wrap">
+    <div class="v2-head">
+      <div class="v2-label reveal"><span>08</span><span>Get involved</span></div>
+      <h2 class="v2-h2 reveal" id="v2-help-title">It starts with <em>you</em>.</h2>
+    </div>
+    <div class="v2-ways">
+      <a class="v2-way reveal" href="/get-involved/#volunteer">
+        {% img "involve/volunteers.jpg", "", "(min-width: 900px) 33vw, 100vw", "", "lazy", [800, 1200] %}
+        <span class="v2-way__n">01</span>
+        <div class="v2-way__body"><h3>Volunteer</h3><p>Nurses, doctors, therapists, accountants, students: join the team that makes the camps possible.</p><span class="v2-way__go">How to apply <i>→</i></span></div>
+      </a>
+      <a class="v2-way reveal" data-delay="1" href="/get-involved/#sponsorship">
+        {% img "camps/operating-room.jpg", "", "(min-width: 900px) 33vw, 100vw", "", "lazy", [800, 1200] %}
+        <span class="v2-way__n">02</span>
+        <div class="v2-way__body"><h3>Sponsor a camp</h3><p>Sponsor a surgical or dental camp in the name of your loved ones.</p><span class="v2-way__go">Sponsorship <i>→</i></span></div>
+      </a>
+      <a class="v2-way reveal" data-delay="2" href="/sponsors/">
+        {% img "involve/fundraising.webp", "", "(min-width: 900px) 33vw, 100vw", "", "lazy", [800, 1200] %}
+        <span class="v2-way__n">03</span>
+        <div class="v2-way__body"><h3>Partner with us</h3><p>Businesses can become Gold or Silver sponsors of the annual fundraising dinner.</p><span class="v2-way__go">Sponsor the dinner <i>→</i></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Donate ═════ -->
+<section class="v2-cta" aria-labelledby="v2-cta-title">
+  <div class="v2-cta__panel">
+    <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--warm"></i><i class="v2-orb v2-orb--mint"></i></div>
+    <div class="v2-wrap v2-cta__grid">
+      <div>
+        <div class="v2-label v2-label--light reveal"><span>{{ L.donate }}</span></div>
+        <h2 class="v2-cta__title reveal" id="v2-cta-title">Help someone walk, write and <em>work again</em>.</h2>
+        <p class="v2-cta__text reveal">{{ L.donatePitch }} <span>{{ L.taxReceipt }}</span></p>
+        <div class="v2-row reveal">
+          <a class="v2-btn v2-btn--glass" href="/get-involved/">Other ways to help <i>→</i></a>
+        </div>
+      </div>
+      <a class="v2-orbit reveal" data-delay="1" href="{{ site.donate }}" rel="noopener" aria-label="{{ L.donateNow }}">
+        <svg class="v2-orbit__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="v2-circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text textLength="488" lengthAdjust="spacing"><textPath href="#v2-circ" textLength="488" lengthAdjust="spacing">Donate now · Make a difference · Donate now · Make a difference · </textPath></text></svg>
+        <span class="v2-orbit__core">{{ icon("heart") }}</span>
+      </a>
+    </div>
+  </div>
+</section>

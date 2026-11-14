@@ -1,0 +1,75 @@
+---
+title: Parrainage
+description: Le parrainage d’une personne lui permet de recevoir une intervention médicale qui améliore sa qualité de vie. Rencontrez Reshma et Sarthak.
+permalink: /fr/parrainage/
+alt: /sponsorship/
+---
+{%- from "macros.njk" import video -%}
+{%- set hero = {
+  stamp: "Parrainage",
+  title: "Controns la pauvreté <em>ensemble</em>.",
+  deck: "Ensemble, nous avons eu un impact auprès d’un millier de familles.",
+  chips: [ { label: "Reshma", url: "#reshma" }, { label: "Sarthak", url: "#sarthak" } ]
+} -%}
+{% include "partials/phero.njk" %}
+
+<section class="sheet pad" aria-labelledby="why-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Parrainer un patient</span>
+      <h2 class="h2 mt-m reveal" id="why-title">Aidez-nous à briser le cycle de la <em>pauvreté</em>.</h2>
+    </div>
+    <div class="stack-lg reveal" data-delay="1">
+      <p class="lead">Le parrainage d’une personne lui permet de recevoir une intervention médicale qui améliorera sa qualité de vie. Pour certaines, ce sont de gros handicaps qui les empêchent de travailler et même de répondre à leurs besoins de base.</p>
+      <p class="muted">Pour d’autres, ce sont de petits handicaps qui ont un grand impact négatif sur leur vie : par exemple, ne pas pouvoir se marier.</p>
+      <div class="btn-row">
+        <a class="btn btn--red" href="{{ site.donateFr }}" rel="noopener">Faire un don <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="/fr/nous-joindre/">Contactez-nous pour parrainer un patient</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" aria-labelledby="stories-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Patients parrainés</span>
+      <h2 class="h2 mt-m reveal" id="stories-title">Deux vies <em>transformées</em>.</h2>
+    </div>
+
+    <article class="story" id="reshma">
+      <div class="reveal">
+        <h3 class="story__name">Reshma</h3>
+        <figure class="frame mt-m" style="max-width:240px;aspect-ratio:4/5">{% img "stories/reshma.webp", "Reshma, souriante", "240px" %}</figure>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="prose">
+          <p>En 2016, nous avons changé la vie de Reshma. Reshma est une jeune fille de 14 ans qui vient d’un village situé à 22 km de l’hôpital Julia. Elle est l’aînée d’une famille de trois enfants. Son père est chauffeur de taxi et sa mère est agricultrice.</p>
+          <p>Reshma s’est brûlé les mains à l’âge de 8 mois dans la cuisine, en manipulant un morceau de charbon. Cet accident lui a fait perdre l’usage de ses mains, l’empêchant d’écrire et ruinant ses chances de se marier un jour. Lorsqu’elle a eu 10 ans, sa famille a payé 30 000 roupies (450 $ US) à un hôpital privé de Mumbai pour une chirurgie qui, malheureusement, n’a pas fonctionné.</p>
+          <p>La Fondation a rencontré la famille en 2015 pour évaluer la jeune fille. Durant la mission 2016, les chirurgiens de la Fondation ont retiré les contractures et réaligné ses doigts grâce à des techniques de greffe de peau et à du matériel orthopédique.</p>
+          <p><strong>Aujourd’hui, Reshma est capable d’écrire à l’école.</strong> Elle espère maintenant réaliser son plus grand rêve : devenir ingénieure en informatique.</p>
+        </div>
+        <h4 class="stamp mt-l">Avant / après</h4>
+        <div class="mt-s">{{ video("oUB1GurIC9A", "Reshma, patiente de la FFPF", lang) }}</div>
+      </div>
+    </article>
+
+    <article class="story" id="sarthak">
+      <div class="reveal">
+        <h3 class="story__name">Sarthak</h3>
+        <figure class="frame mt-m" style="max-width:240px;aspect-ratio:4/5">{% img "stories/sarthak.webp", "Sarthak à l’hôpital Julia", "240px" %}</figure>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="prose">
+          <p>En 2016, nous avons changé la vie de Sarthak. Sarthak est un jeune écolier de 14 ans. À l’âge de 10 ans, il a été frappé par une voiture et gravement blessé. Il a été amené d’urgence dans un hôpital de Pune, où il a subi une chirurgie à l’avant-bras.</p>
+          <p>Malheureusement, l’intervention n’a pas fonctionné, puisque la famille n’a pas pu assumer les frais du suivi médical. Les os de son poignet ont continué de grandir hors de leur alignement naturel, lui faisant perdre la mobilité de sa main et de son poignet.</p>
+          <p><strong>L’intervention qu’il a reçue à l’hôpital Julia, grâce à la Fondation, lui a redonné l’usage de sa main.</strong></p>
+        </div>
+        <h4 class="stamp mt-l">Avant / après</h4>
+        <div class="mt-s">{{ video("JdCXcpm84is", "Sarthak, patient de la FFPF", lang) }}</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

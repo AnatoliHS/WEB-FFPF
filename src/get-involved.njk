@@ -1,0 +1,165 @@
+---
+title: Get Involved
+description: Donate, volunteer, attend the annual fundraising dinner or sponsor a surgical or dental camp with the Freedom from Poverty Foundation.
+permalink: /get-involved/
+alt: /fr/simpliquer/
+---
+{%- from "icons.njk" import icon -%}
+{%- set hero = {
+  img: "involve/volunteer-nurses.jpg",
+  alt: "Two volunteer nurses at Julia Hospital",
+  stamp: "Get involved",
+  title: "We need <em>you</em>.",
+  deck: "Give, volunteer, join us at the dinner or sponsor a camp. Every role makes the next camp possible.",
+  chips: [
+    { label: "Make a donation", url: "#donation" },
+    { label: "Volunteer", url: "#volunteer" },
+    { label: "How to apply", url: "#apply" },
+    { label: "Fundraising dinner", url: "#fundraising" },
+    { label: "Sponsorship", url: "#sponsorship" }
+  ]
+} -%}
+{% include "partials/phero.njk" %}
+
+<!-- ═════ Donation ═════ -->
+<section class="sheet pad" id="donation" aria-labelledby="donation-title">
+  <div class="wrap grid-2 grid-2--center">
+    <div>
+      <span class="stamp reveal">Make a difference</span>
+      <h2 class="h2 mt-m reveal" id="donation-title">It starts with <em>you</em>.</h2>
+      <div class="stack mt-m lead reveal" style="max-width:52ch">
+        <p>Sometimes it’s hard to know where to begin when you want to help. You may not be able to join us at our events, but that doesn’t mean you can’t make an impact. A simple donation can bring relief and hope to those in need, showing them they are not alone.</p>
+        <p>Every contribution, big or small, goes directly toward essential medications and medical supplies. These resources save lives, ease suffering and give vulnerable people a chance at a better tomorrow.</p>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn btn--red" href="{{ site.donate }}" rel="noopener">Make a donation <span class="arr">→</span></a>
+        <span class="small muted">Secure giving through CanadaHelps · tax receipts issued</span>
+      </div>
+    </div>
+    <figure class="frame frame--tall reveal" data-delay="1">{% img "camps/hand-surgery.webp", "A volunteer surgeon operating on a patient’s hand", "(min-width: 860px) 45vw, 100vw" %}</figure>
+  </div>
+</section>
+
+<!-- ═════ Volunteer ═════ -->
+<section class="sheet sheet--sand pad" id="volunteer" aria-labelledby="vol-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Be a volunteer</span>
+      <h2 class="h2 mt-m reveal" id="vol-title">Our camps run on <em>volunteers</em>.</h2>
+      <p class="lead mt-m reveal">It is thanks to our many volunteers that we are able to make a difference. Our team is made up of a wide range of humanitarian workers:</p>
+      <ul class="pills mt-m reveal" role="list">
+        <li>Nurses</li><li>Occupational therapists</li><li>Doctors</li><li>Accountants</li><li>Students</li><li>…and many others</li>
+      </ul>
+      <div class="stack mt-m muted reveal" style="max-width:56ch">
+        <p>All have in common the determination to make a significant difference in the daily lives of the less fortunate and to help them build a better future. They dedicate themselves with humanity, generosity and empathy so that the families of this region can aspire to a better life.</p>
+      </div>
+      <div class="grid-2 mt-l reveal" style="gap:16px">
+        <div class="card">
+          <h3 class="h4">Who can apply?</h3>
+          <p class="muted mt-s small">Students and professionals are always welcome to work with us. People with experience in healthcare, humanitarian activities and other NGO work will be preferred.</p>
+        </div>
+        <div class="card">
+          <h3 class="h4">What are the benefits?</h3>
+          <p class="muted mt-s small">Volunteers receive relevant experience letters and recommendations, and become part of someone’s life-changing treatment.</p>
+        </div>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn" href="mailto:{{ site.email }}?subject=Volunteering%20with%20FFPF">Email us to volunteer <span class="arr">→</span></a>
+        <a class="link" href="/contact/">Contact page <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="grid-2 reveal" data-delay="1" style="gap:10px;align-content:start">
+      <figure class="frame frame--photo" style="grid-column:span 2">{% img "involve/volunteers.jpg", "The happy faces of FFPF patients and medical team", "(min-width: 860px) 45vw, 100vw" %}</figure>
+      <figure class="frame frame--square">{% img "involve/volunteer-student.webp", "A volunteer with a mother and her baby", "(min-width: 860px) 22vw, 50vw" %}</figure>
+      <figure class="frame frame--square">{% img "home/team-jamkhed.webp", "The volunteer team at Julia Hospital", "(min-width: 860px) 22vw, 50vw" %}</figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ How to apply ═════ -->
+<section class="sheet sheet--ink pad" id="apply" aria-labelledby="apply-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">How to apply</span>
+      <h2 class="h2 mt-m reveal" id="apply-title">Four steps to <em>joining</em> the team.</h2>
+    </div>
+    <ol class="steps" role="list">
+      <li class="step reveal"><span class="step__n">Step 1</span><h3>Contact us</h3><p>Write to us if you would like to be part of this great humanitarian work.</p></li>
+      <li class="step reveal" data-delay="1"><span class="step__n">Step 2</span><h3>Phone call</h3><p>To get to know you, we start with a phone conversation about your motivation and relevant experience.</p></li>
+      <li class="step reveal" data-delay="2"><span class="step__n">Step 3</span><h3>Meet in person</h3><p>We’ll invite you for a coffee or tea to discuss the opportunities we have now, or might have in the future.</p></li>
+      <li class="step reveal" data-delay="3"><span class="step__n">Step 4</span><h3>Start the work</h3><p>Welcome to our team! Help us to help others.</p></li>
+    </ol>
+    <div class="btn-row mt-l reveal">
+      <a class="btn btn--light" href="mailto:{{ site.email }}?subject=Volunteering%20with%20FFPF">Start with step 1 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Fundraising ═════ -->
+<section class="sheet pad" id="fundraising" aria-labelledby="fund-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Fundraising</span>
+      <h2 class="h2 mt-m reveal" id="fund-title">The annual <em>fundraising dinner</em>.</h2>
+      <p class="mt-s reveal muted">Every November · {{ site.gala.venueAddress }}</p>
+      <div class="stack mt-m reveal" style="max-width:56ch">
+        <p class="lead">Join us for an inspiring evening dedicated to transforming lives across India.</p>
+        <p class="muted">Meet the passionate, compassionate people committed to a brighter future for underprivileged communities, starting in Jamkhed and now expanding pan-India. Together, we are building a movement to break the cycle of poverty and provide life-changing opportunities to those who need them most.</p>
+        <p class="muted">The dinner is more than an event: it’s a celebration of culture, hope and collective impact. Enjoy authentic regional cuisine and an open bar, and dance the night away to our DJ. Every contribution made during the evening directly funds future initiatives, from surgical missions to giving families the tools to rewrite their stories.</p>
+      </div>
+      <div class="tiles mt-m reveal">
+        <div class="tile"><small>Ticket</small><b>$150</b><span>per person</span></div>
+        <div class="tile"><small>Table</small><b>$1,500</b><span>for 10 people</span></div>
+      </div>
+      <div class="card mt-s reveal" style="padding:20px 24px">
+        <h3 class="h4">To purchase tickets</h3>
+        <p class="mt-s small">Vinod Dargan · <a class="inline-link" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn btn--red" href="/2026/">2026 gala: 14 November <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="{{ site.gala.ticketsForm }}" rel="noopener">Ask for tickets</a>
+      </div>
+    </div>
+    <div class="grid-2 reveal" data-delay="1" style="gap:10px;align-content:start">
+      <figure class="frame" style="aspect-ratio:4/5;grid-column:span 2">{% img "involve/fundraising.webp", "Women and a girl from Jamkhed smiling together", "(min-width: 860px) 45vw, 100vw" %}</figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Sponsorship ═════ -->
+<section class="sheet sheet--sand pad" id="sponsorship" aria-labelledby="spons-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="stamp reveal">Sponsorship</span>
+        <h2 class="h2 mt-m reveal" id="spons-title">Sponsor a camp in the name of your <em>loved ones</em>.</h2>
+      </div>
+      <a class="btn btn--ghost reveal" href="/sponsorship/">Patients you’ve helped <span class="arr">→</span></a>
+    </div>
+
+    <div class="notice reveal" style="margin-bottom:24px">27th Annual Dinner, 14 November 2026: businesses could sign up as Gold or Silver sponsors until 12 November.&nbsp;<a href="/sponsors/" style="text-decoration:underline">See the sponsor page</a></div>
+
+    <div class="grid-2" style="gap:16px">
+      <a class="pillar reveal" href="{{ site.donate }}" rel="noopener" style="min-height:460px">
+        {% img "camps/surgical-camp.webp", "A surgical camp in progress", "(min-width: 860px) 50vw, 100vw" %}
+        <span class="pillar__n">{{ icon("scalpel") }}</span>
+        <div class="pillar__body">
+          <h3>Sponsor a surgical camp</h3>
+          <p>Your sponsorship goes through our donation portal for immediate support.</p>
+          <span class="btn btn--red mt-m">Sponsor via CanadaHelps <span class="arr">↗</span></span>
+        </div>
+      </a>
+      <a class="pillar reveal" data-delay="1" href="{{ site.donate }}" rel="noopener" style="min-height:460px">
+        {% img "camps/dental-camp.webp", "A dental camp in progress", "(min-width: 860px) 50vw, 100vw" %}
+        <span class="pillar__n">{{ icon("tooth") }}</span>
+        <div class="pillar__body">
+          <h3>Sponsor a dental camp</h3>
+          <p>Your sponsorship goes through our donation portal for immediate support.</p>
+          <span class="btn btn--red mt-m">Sponsor via CanadaHelps <span class="arr">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

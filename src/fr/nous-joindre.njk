@@ -1,0 +1,31 @@
+---
+title: Nous joindre
+description: "Joindre la Fondation Libération de la pauvreté, 1333, avenue Stravinski, Brossard (Québec) J4X 2C5. Téléphone : 514 946-1756."
+permalink: /fr/nous-joindre/
+alt: /contact/
+---
+<header class="sheet" style="padding:150px 0 clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <span class="stamp" data-load="1">Nous joindre</span>
+    <h1 class="display mt-m" data-load="2" style="font-size:clamp(2.8rem,7vw,6rem)">Parlons-<em>nous</em>.</h1>
+    <p class="lead mt-m" data-load="3">Une question sur le bénévolat, le gala, le parrainage ou un don? Écrivez-nous ou appelez-nous.</p>
+  </div>
+</header>
+
+<section class="sheet pad" aria-label="Coordonnées">
+  <div class="wrap grid-2">
+    <dl class="contact-list reveal">
+      <div><dt>Adresse</dt><dd><address>{{ site.name }}<br>{{ site.address.streetFr }}<br>{{ site.address.city }} (Québec) {{ site.address.postal }}</address><a class="small" href="{{ site.address.map }}" rel="noopener" style="display:inline-block;margin-top:8px">Itinéraire ↗</a></dd></div>
+      <div><dt>Téléphone</dt><dd><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></dd></div>
+      <div><dt>Courriel</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      <div><dt>Heures</dt><dd>Lundi au vendredi : 9 h à 17 h<br>Samedi et dimanche : 11 h à 16 h</dd></div>
+      <div><dt>Suivez-nous</dt><dd><a href="{{ site.social.facebook }}" rel="noopener">Facebook</a> · <a href="{{ site.social.instagram }}" rel="noopener">Instagram</a> · <a href="{{ site.social.youtube }}" rel="noopener">YouTube</a></dd></div>
+      <div><dt>Organisme</dt><dd>{{ site.legalName }}<br><span class="muted small">No d’enregistrement ARC {{ site.cra }}</span></dd></div>
+    </dl>
+    <div class="map reveal" data-delay="1">
+      <iframe src="{{ site.address.embed }}" title="Carte : 1333, avenue Stravinski, Brossard" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

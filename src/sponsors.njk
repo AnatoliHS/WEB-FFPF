@@ -1,0 +1,103 @@
+---
+title: Sponsor the 27th Annual Fundraising Dinner
+description: Partner with the Freedom From Poverty Foundation as a Gold or Silver sponsor of the 27th Annual Fundraising Dinner, Saturday 14 November 2026 at Le Châteaubriand, Montreal.
+permalink: /sponsors/
+---
+{%- set hero = {
+  img: "home/team-jamkhed.webp",
+  alt: "The volunteer medical team at Julia Hospital",
+  stamp: "27th Annual Fundraising Dinner",
+  title: "Become a <em>sponsor</em>.",
+  deck: "Partner with the Freedom From Poverty Foundation to break the cycle of poverty by expanding access to healthcare and education, for families in India and here in Montreal.",
+  chips: [
+    { label: "Benefits", url: "#levels" },
+    { label: "Why sponsor", url: "#why" },
+    { label: "Sign up", url: "#signup" },
+    { label: "2026 sponsors", url: "#sponsors" }
+  ]
+} -%}
+{% include "partials/phero.njk" %}
+
+<section class="sheet pad-sm" aria-label="Event details">
+  <div class="wrap tiles">
+    <div class="tile reveal"><small>Date</small><b>Saturday 14 November 2026</b><span>6:00 pm</span></div>
+    <div class="tile reveal" data-delay="1"><small>Venue</small><b>Le Châteaubriand</b><span>Montreal, QC</span></div>
+    <div class="tile reveal" data-delay="2"><small>Attendance</small><b>300+</b><span>guests expected</span></div>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" id="levels" aria-labelledby="levels-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Sponsorship levels</span>
+      <h2 class="h2 mt-m reveal" id="levels-title">Opportunities and <em>benefits</em>.</h2>
+      <p class="lead mt-m reveal">Two levels, both recognized on the night and on ffpf.org.</p>
+    </div>
+    <div class="reveal" data-delay="1">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Benefit</th><th scope="col"><span class="gold">Gold</span><b>$1,000</b></th><th scope="col">Silver<b>$500</b></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Logo display</th><td class="yes">✓</td><td class="no">–</td></tr>
+          <tr><th scope="row">Promotional video or slides on stage</th><td>12 showings</td><td>6 showings</td></tr>
+          <tr><th scope="row">Meet guests, hand out business cards or brochures</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Sponsor name announced during the event</th><td>4 times</td><td>2 times</td></tr>
+          <tr><th scope="row">Website recognition</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Free tickets included</th><td>2</td><td class="no">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--ink pad" id="why" aria-labelledby="why-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Why sponsor</span>
+      <h2 class="h2 mt-m reveal" id="why-title">Why sponsor the <em>FFPF dinner</em>?</h2>
+    </div>
+    <ul class="ticks reveal" data-delay="1" role="list" style="font-size:1.1rem">
+      <li>Connect with 300+ community and business leaders</li>
+      <li>Increase brand visibility and market presence</li>
+      <li>Expand access to healthcare in India and Canada</li>
+      <li>Support access to education for families in need</li>
+      <li>Build lasting relationships with the FFPF community</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet pad" id="signup" aria-labelledby="signup-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Sign up</span>
+      <h2 class="h2 mt-m reveal" id="signup-title">Sign-ups are <em>closed</em> for 2026.</h2>
+    </div>
+    <div class="stack-lg reveal" data-delay="1">
+      <div class="notice">The deadline was 12 November. Thank you for your interest. Please contact us about next year’s dinner.</div>
+      <p class="muted">Gold sponsors’ logos are shown at the dinner and on ffpf.org. Stage material (still images or a short silent video) plays on the screens on either side of the presentation: 12 showings for Gold, 6 for Silver.</p>
+      <div class="card">
+        <h3 class="h4">Questions?</h3>
+        <p class="mt-s">Call Kumaresan at <a class="inline-link" href="tel:+15144335833">514-433-5833</a> or Dr. Shivendra Dwivedi at <a class="inline-link" href="tel:{{ site.phoneHref }}">{{ site.phone }}</a>.</p>
+      </div>
+      <p class="muted">Coming as a guest? Tickets are $150 each. <a class="inline-link" href="{{ site.gala.ticketsForm }}" rel="noopener">Ask for tickets</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" id="sponsors" aria-labelledby="sp-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Thank you</span>
+      <h2 class="h2 mt-m reveal" id="sp-title">Our 2026 <em>sponsors</em>.</h2>
+    </div>
+    <ul class="logos" role="list">
+      <li class="reveal"><a href="https://www.farenexus.com/" rel="noopener">{% img "sponsors/farenexus.png", "Farenexus", "240px", "", "lazy", [480] %}</a></li>
+      <li class="reveal" data-delay="1"><a href="https://wmc.rbcwealthmanagement.com/patrice-marchand" rel="noopener">{% img "sponsors/patrice-marchand.jpg", "Patrice Marchand", "240px", "", "lazy", [480] %}</a></li>
+      <li class="reveal" data-delay="2">{% img "sponsors/street-legal-clothing.png", "Street Legal Clothing", "240px", "", "lazy", [480] %}</li>
+      <li class="reveal" data-delay="3"><a class="logo-text" href="http://www.cellchempharma.com" rel="noopener">Cellchem Pharmaceuticals Inc.</a></li>
+    </ul>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

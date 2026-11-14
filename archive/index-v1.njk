@@ -1,0 +1,189 @@
+---
+title: The Freedom from Poverty Foundation
+description: The Freedom from Poverty Foundation is a Montreal-based non-profit breaking the cycle of poverty in India through surgical and dental camps, education and community programs, powered by volunteers since 1988.
+alt: /fr/
+pageClass: home
+---
+{%- from "macros.njk" import video -%}
+{%- from "icons.njk" import icon -%}
+{%- set L = i18n[lang] -%}
+
+<header class="sheet intro" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="intro__grid">
+      <div>
+        <span class="stamp hero-fade" style="--d:0s">Since 1988 · Montreal → Jamkhed, India</span>
+        <h1 class="display intro__title mt-m" id="hero-title" aria-label="Breaking the cycle of poverty for the most disadvantaged."><span aria-hidden="true"><span class="line" style="--d:0.00s"><span>Breaking the</span></span><span class="line" style="--d:0.12s"><span>cycle of <em>poverty</em></span></span><span class="line" style="--d:0.24s"><span>for the most</span></span><span class="line" style="--d:0.36s"><span>disadvantaged.</span></span></span></h1>
+        <p class="intro__deck hero-fade" style="--d:0.55s">We transform lives through access to education and healthcare, with surgical and dental camps run by volunteer doctors, nurses and therapists.</p>
+        <div class="btn-row hero-fade" style="--d:0.68s">
+          <a class="btn btn--red" href="{{ site.donate }}" rel="noopener">Make a donation <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="/mission/">See our camps</a>
+        </div>
+      </div>
+      <div class="mosaic">
+        <div class="mosaic__photo" role="img" aria-label="A young girl in a village in India, washing a cooking pot" style="--img: url('{{ mosaic.url }}')">
+          <span class="mosaic__tile" style="--x:0;--y:10;--w:31;--h:20;--i:3"></span>
+          <span class="mosaic__tile" style="--x:0;--y:32;--w:31;--h:34;--i:1"></span>
+          <span class="mosaic__tile" style="--x:0;--y:68;--w:31;--h:22;--i:5"></span>
+          <span class="mosaic__tile" style="--x:33;--y:4;--w:33;--h:36;--i:0"></span>
+          <span class="mosaic__tile" style="--x:33;--y:42;--w:33;--h:30;--i:2"></span>
+          <span class="mosaic__tile" style="--x:33;--y:74;--w:33;--h:26;--i:4"></span>
+          <span class="mosaic__tile" style="--x:68;--y:18;--w:28;--h:22;--i:6"></span>
+          <span class="mosaic__tile" style="--x:68;--y:42;--w:28;--h:28;--i:7"></span>
+          <span class="mosaic__tile" style="--x:68;--y:72;--w:28;--h:16;--i:8"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═════ By the numbers: timeline ═════ -->
+{% include "partials/stats-timeline.njk" %}
+
+
+<!-- ═════ Who we are ═════ -->
+<section class="sheet pad" aria-labelledby="who-title">
+  <div class="wrap grid-2 grid-2--wide-left">
+    <div>
+      <span class="stamp reveal">Who we are</span>
+      <h2 class="h2 mt-m reveal" id="who-title">We transform lives through access to <em>education</em> and <em>healthcare</em>.</h2>
+      <div class="stack mt-m lead reveal" style="max-width:56ch">
+        <p>The Freedom from Poverty Foundation is a non-profit organization committed to breaking the cycle of poverty. Through medical, educational and community-based initiatives, we empower families to create opportunities for sustainable growth and independence.</p>
+        <p>Every dollar you contribute directly impacts communities, improving quality of life and helping people achieve long-term resilience and self-reliance.</p>
+        <p>Our mission is powered by a global network of dedicated volunteers: doctors, nurses, occupational therapists, public health professionals, accountants, students and experts from many fields, who generously share their time and skills to help us realize our vision of “breaking the cycle of poverty for the most disadvantaged.”</p>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="link" href="/about-us/">Our story <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="collage reveal" data-delay="1">
+      <figure class="frame">{% img "about/school-classroom.webp", "Students in a classroom at the school the Foundation built", "(min-width: 860px) 30vw, 60vw" %}</figure>
+      <figure class="frame">{% img "involve/volunteer-student.webp", "A volunteer with a mother and her baby", "(min-width: 860px) 20vw, 40vw" %}</figure>
+      <figure class="frame">{% img "about/community.webp", "A child in the village of Jamkhed", "(min-width: 860px) 20vw, 40vw" %}</figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ What we do ═════ -->
+<section class="sheet sheet--ink pad" aria-labelledby="do-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="stamp reveal">What we do</span>
+        <h2 class="h2 mt-m reveal" id="do-title">Care beyond boundaries, <em>hope</em> within reach.</h2>
+      </div>
+      <a class="btn btn--ghost reveal" href="/mission/">All camps since 2009 <span class="arr">→</span></a>
+    </div>
+    <div class="grid-4">
+      <a class="pillar reveal" href="/mission/#camps-2024">
+        {% img "camps/surgical-camp.webp", "Volunteer surgeons operating", "(min-width: 1000px) 25vw, (min-width: 620px) 50vw, 100vw" %}
+        <span class="pillar__n">01</span>
+        <div class="pillar__body"><h3>Surgical camps</h3><p>Orthopedic and reconstructive surgery that restores function, so people can work again.</p></div>
+      </a>
+      <a class="pillar reveal" data-delay="1" href="/mission/#camps-2025">
+        {% img "camps/dental-camp.webp", "A volunteer dentist treating a patient", "(min-width: 1000px) 25vw, (min-width: 620px) 50vw, 100vw" %}
+        <span class="pillar__n">02</span>
+        <div class="pillar__body"><h3>Dental camps</h3><p>Expert dental care, prevention and education, with every patient leaving with a dental kit.</p></div>
+      </a>
+      <a class="pillar reveal" data-delay="2" href="/about-us/#humble">
+        {% img "about/school-students.webp", "Students lined up outside Devi Sringar Mati Inter College", "(min-width: 1000px) 25vw, (min-width: 620px) 50vw, 100vw" %}
+        <span class="pillar__n">03</span>
+        <div class="pillar__body"><h3>Education</h3><p>Where it began: supporting Devi Sringar Mati Inter College in Azamgarh, Uttar Pradesh.</p></div>
+      </a>
+      <a class="pillar reveal" data-delay="3" href="/about-us/#partner">
+        {% img "about/ffpt-blankets.webp", "Blanket distribution by the Freedom From Poverty Trust in Lucknow", "(min-width: 1000px) 25vw, (min-width: 620px) 50vw, 100vw" %}
+        <span class="pillar__n">04</span>
+        <div class="pillar__body"><h3>Community relief</h3><p>Food, blanket and COVID-19 kit drives in Lucknow through the Freedom From Poverty Trust.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Gala ═════ -->
+<section class="sheet sheet--sand pad" aria-labelledby="gala-title">
+  <div class="wrap grid-2 grid-2--center">
+    <div class="reveal">
+      <button class="frame" style="aspect-ratio:3/4;max-width:460px;width:100%;cursor:zoom-in" data-lightbox="gala-home" data-full="{% imgUrl 'gala/gala-01.jpg', 1600 %}" data-alt="27th Annual Gala poster">
+        {% img "gala/gala-01.jpg", "27th Annual Gala poster — 14 November 2026, Le Châteaubriand", "(min-width: 860px) 460px, 100vw" %}
+      </button>
+    </div>
+    <div>
+      <span class="stamp reveal">Fundraising dinner</span>
+      <h2 class="h2 mt-m reveal" id="gala-title">The <em>27th</em> Annual Gala.</h2>
+      <p class="lead mt-m reveal">An evening of regional cuisine, an open bar and dancing, and every contribution goes directly to future surgical and dental camps.</p>
+      <div class="tiles mt-m reveal">
+        <div class="tile"><small>Date</small><b>14 Nov 2026</b><span>Saturday, 6:00 pm</span></div>
+        <div class="tile"><small>Venue</small><b>Le Châteaubriand</b><span>Montreal, QC</span></div>
+        <div class="tile"><small>Tickets</small><b>$150</b><span>or $1,500 for a table of 10</span></div>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn" href="/2026/">See the gala <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="{{ site.gala.ticketsForm }}" rel="noopener">Ask for tickets</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Videos ═════ -->
+<section class="sheet sheet--ink pad" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">In the field</span>
+      <h2 class="h2 mt-m reveal" id="film-title">See the work in <em>Jamkhed</em>.</h2>
+    </div>
+    <div class="video-grid">
+      {{ video("A27rvYR7Hhw", "FFPF — Jamkhed, a film by Jonathan Gaudreau", lang, "reveal") }}
+      {{ video("gFpUSJaBuTY", "FFPF — Jamkhed", lang, "reveal") }}
+      {{ video("uJoRZuKY3xE", "FFPF Gala Dinner 2024 — 25th anniversary", lang, "reveal") }}
+      {{ video("Hi8ovRWdaOY", "Dr. S. D. Dwivedi × Relief Foundation app launch", lang, "reveal") }}
+    </div>
+  </div>
+</section>
+
+<!-- ═════ News ═════ -->
+<section class="sheet pad" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="stamp reveal">{{ L.news }}</span>
+        <h2 class="h2 mt-m reveal" id="news-title">Notes from the <em>field</em>.</h2>
+      </div>
+      <a class="btn btn--ghost reveal" href="/news/">{{ L.allNews }} <span class="arr">→</span></a>
+    </div>
+    <div class="news-grid">
+      {%- asyncEach post in collections.news_en | limit(3) %}{% include "partials/news-card.njk" %}{% endeach %}
+    </div>
+  </div>
+</section>
+
+<!-- ═════ Get involved ═════ -->
+<section class="sheet sheet--sand pad" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Get involved</span>
+      <h2 class="h2 mt-m reveal" id="help-title">It starts with <em>you</em>.</h2>
+    </div>
+    <div class="grid-3">
+      <a class="card card--link reveal" href="/get-involved/#volunteer">
+        <span class="icon-badge">{{ icon("users") }}</span>
+        <h3 class="h3">Volunteer</h3>
+        <p class="muted mt-s">Nurses, doctors, therapists, accountants, students: join the team that makes the camps possible.</p>
+        <span class="link mt-m" style="margin-top:auto;padding-top:24px">How to apply <span class="arr">→</span></span>
+      </a>
+      <a class="card card--link reveal" data-delay="1" href="/get-involved/#sponsorship">
+        <span class="icon-badge">{{ icon("scalpel") }}</span>
+        <h3 class="h3">Sponsor a camp</h3>
+        <p class="muted mt-s">Sponsor a surgical or dental camp in the name of your loved ones.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">Sponsorship <span class="arr">→</span></span>
+      </a>
+      <a class="card card--link reveal" data-delay="2" href="/sponsors/">
+        <span class="icon-badge">{{ icon("hands") }}</span>
+        <h3 class="h3">Partner with us</h3>
+        <p class="muted mt-s">Businesses can become Gold or Silver sponsors of the annual fundraising dinner.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">Sponsor the dinner <span class="arr">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

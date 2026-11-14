@@ -1,0 +1,140 @@
+---
+title: S’impliquer
+description: Donner, devenir bénévole, participer au souper-bénéfice annuel ou parrainer un camp chirurgical ou dentaire avec la Fondation Libération de la pauvreté.
+permalink: /fr/simpliquer/
+alt: /get-involved/
+---
+{%- from "icons.njk" import icon -%}
+{%- set hero = {
+  img: "involve/volunteer-nurses.jpg",
+  alt: "Deux infirmières bénévoles à l’hôpital Julia",
+  stamp: "S’impliquer",
+  title: "Nous avons besoin de <em>vous</em>.",
+  deck: "Donner, devenir bénévole, venir au souper ou parrainer un camp : chaque geste rend possible le prochain camp.",
+  chips: [
+    { label: "Donner", url: "#donner" },
+    { label: "Devenez bénévole", url: "#benevole" },
+    { label: "Comment s’inscrire?", url: "#inscrire" },
+    { label: "Collecte de fonds", url: "#collecte" },
+    { label: "Parrainage", url: "#parrainage" }
+  ]
+} -%}
+{% include "partials/phero.njk" %}
+
+<section class="sheet pad" id="donner" aria-labelledby="donner-title">
+  <div class="wrap grid-2 grid-2--center">
+    <div>
+      <span class="stamp reveal">Donner</span>
+      <h2 class="h2 mt-m reveal" id="donner-title">Un simple don peut faire la <em>différence</em>.</h2>
+      <p class="lead mt-m reveal" style="max-width:52ch">Vous avez envie d’aider mais vous ne savez pas comment? Vous aimeriez participer à un événement de la Fondation, mais vous avez un empêchement? Chaque dollar reçu est investi dans l’achat de médicaments et de matériel médical pour les opérations.</p>
+      <div class="btn-row mt-m reveal">
+        <a class="btn btn--red" href="{{ site.donateFr }}" rel="noopener">Donner maintenant <span class="arr">→</span></a>
+        <span class="small muted">Don sécurisé par CanadaHelps · reçu fiscal</span>
+      </div>
+    </div>
+    <figure class="frame frame--tall reveal" data-delay="1">{% img "camps/hand-surgery.webp", "Un chirurgien bénévole opérant la main d’un patient", "(min-width: 860px) 45vw, 100vw" %}</figure>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" id="benevole" aria-labelledby="vol-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Devenez bénévole</span>
+      <h2 class="h2 mt-m reveal" id="vol-title">Nous avons besoin de <em>vous</em>.</h2>
+      <p class="lead mt-m reveal">C’est grâce à l’implication de nombreux bénévoles que nous réussissons à faire la différence. Notre équipe est composée d’une vaste gamme de travailleurs humanitaires :</p>
+      <ul class="pills mt-m reveal" role="list">
+        <li>Infirmières</li><li>Ergothérapeutes</li><li>Médecins</li><li>Comptables</li><li>Étudiants</li><li>…et plusieurs autres</li>
+      </ul>
+      <p class="mt-m muted reveal" style="max-width:56ch">Tous ont en commun la volonté de faire une différence significative dans la vie quotidienne des moins fortunés et de les aider à se bâtir un avenir meilleur. Ces personnes se dévouent avec humanisme, générosité et empathie pour que les familles de cette région aspirent à une vie meilleure.</p>
+      <div class="grid-2 mt-l reveal" style="gap:16px">
+        <div class="card">
+          <h3 class="h4">Qui peut postuler?</h3>
+          <p class="muted mt-s small">Les étudiants et les professionnels sont toujours les bienvenus. Les personnes ayant de l’expérience en soins de santé, en action humanitaire ou dans d’autres ONG seront privilégiées.</p>
+        </div>
+        <div class="card">
+          <h3 class="h4">Quels sont les bénéfices?</h3>
+          <p class="muted mt-s small">Les bénévoles reçoivent des lettres d’expérience et des recommandations, et participent à des traitements qui changent la vie de quelqu’un.</p>
+        </div>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn" href="mailto:{{ site.email }}?subject=B%C3%A9n%C3%A9volat%20FFPF">Contactez-nous dès maintenant <span class="arr">→</span></a>
+        <a class="link" href="/fr/nous-joindre/">Nous joindre <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="grid-2 reveal" data-delay="1" style="gap:10px;align-content:start">
+      <figure class="frame frame--photo" style="grid-column:span 2">{% img "involve/volunteers.jpg", "Des patients et l’équipe médicale de la FFPF, tout sourire", "(min-width: 860px) 45vw, 100vw" %}</figure>
+      <figure class="frame frame--square">{% img "involve/volunteer-student.webp", "Une bénévole avec une mère et son bébé", "(min-width: 860px) 22vw, 50vw" %}</figure>
+      <figure class="frame frame--square">{% img "home/team-jamkhed.webp", "L’équipe bénévole à l’hôpital Julia", "(min-width: 860px) 22vw, 50vw" %}</figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--ink pad" id="inscrire" aria-labelledby="apply-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Comment s’inscrire?</span>
+      <h2 class="h2 mt-m reveal" id="apply-title">Quatre étapes pour <em>se joindre</em> à l’équipe.</h2>
+    </div>
+    <ol class="steps" role="list">
+      <li class="step reveal"><span class="step__n">Étape 1</span><h3>Contactez-nous</h3><p>Écrivez-nous si vous souhaitez faire partie de ce grand travail humanitaire.</p></li>
+      <li class="step reveal" data-delay="1"><span class="step__n">Étape 2</span><h3>Discussion téléphonique</h3><p>Pour vous connaître, une première discussion au téléphone pour comprendre votre motivation et vos expériences.</p></li>
+      <li class="step reveal" data-delay="2"><span class="step__n">Étape 3</span><h3>Rencontre en personne</h3><p>Nous vous invitons à prendre un café ou un thé pour discuter des occasions actuelles ou à venir.</p></li>
+      <li class="step reveal" data-delay="3"><span class="step__n">Étape 4</span><h3>Démarrer le travail</h3><p>Bienvenue dans notre équipe! Aidez-nous à aider les autres.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sheet pad" id="collecte" aria-labelledby="fund-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Collecte de fonds</span>
+      <h2 class="h2 mt-m reveal" id="fund-title">Le <em>souper-bénéfice</em> annuel.</h2>
+      <p class="mt-s reveal muted">Chaque novembre · {{ site.gala.venueAddressFr }}</p>
+      <div class="stack mt-m reveal" style="max-width:56ch">
+        <p class="lead">Venez découvrir des gens dévoués qui travaillent à forger un avenir meilleur pour les plus pauvres de l’Inde, à Jamkhed et maintenant ailleurs au pays.</p>
+        <p class="muted">Participez à une inoubliable soirée imprégnée de la culture indienne : vous y savourerez la gastronomie régionale, profiterez du bar ouvert et pourrez danser sous les rythmes de notre DJ. C’est ce que nous appelons joindre l’utile à l’agréable.</p>
+        <p class="muted">Les bénéfices amassés permettent la réalisation de nos prochaines missions chirurgicales. Ils aident les familles à se donner des outils pour sortir du cycle de la pauvreté dans lequel elles sont confinées depuis trop longtemps.</p>
+      </div>
+      <div class="tiles mt-m reveal">
+        <div class="tile"><small>Billet</small><b>150 $</b><span>par personne</span></div>
+        <div class="tile"><small>Table</small><b>1 500 $</b><span>pour 10 personnes</span></div>
+      </div>
+      <div class="card mt-s reveal" style="padding:20px 24px">
+        <h3 class="h4">Pour vous procurer des billets</h3>
+        <p class="mt-s small">Vinod Dargan · <a class="inline-link" href="mailto:{{ site.email }}">{{ site.email }}</a> · ou par notre <a class="inline-link" href="/fr/nous-joindre/">page de contact</a></p>
+      </div>
+      <div class="btn-row mt-m reveal">
+        <a class="btn btn--red" href="/2026/" hreflang="en">Gala 2026 : 14 novembre <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="{{ site.gala.ticketsForm }}" rel="noopener">Demander des billets</a>
+      </div>
+    </div>
+    <figure class="frame reveal" data-delay="1" style="aspect-ratio:4/5">{% img "involve/fundraising.webp", "Des femmes et une fillette de Jamkhed, souriantes", "(min-width: 860px) 45vw, 100vw" %}</figure>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" id="parrainage" aria-labelledby="spons-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="stamp reveal">Parrainage</span>
+        <h2 class="h2 mt-m reveal" id="spons-title">Parrainez un camp au nom d’un <em>être cher</em>.</h2>
+      </div>
+      <a class="btn btn--ghost reveal" href="/fr/parrainage/">Patients parrainés <span class="arr">→</span></a>
+    </div>
+    <div class="notice reveal" style="margin-bottom:24px">27e souper annuel, 14 novembre 2026 : les entreprises pouvaient devenir commanditaires Or ou Argent jusqu’au 12 novembre.&nbsp;<a href="/sponsors/" hreflang="en" style="text-decoration:underline">Page des commanditaires (en anglais)</a></div>
+    <div class="grid-2" style="gap:16px">
+      <a class="pillar reveal" href="{{ site.donateFr }}" rel="noopener" style="min-height:460px">
+        {% img "camps/surgical-camp.webp", "Un camp chirurgical", "(min-width: 860px) 50vw, 100vw" %}
+        <span class="pillar__n">{{ icon("scalpel") }}</span>
+        <div class="pillar__body"><h3>Parrainer un camp chirurgical</h3><p>Votre parrainage passe par notre portail de dons pour un soutien immédiat.</p><span class="btn btn--red mt-m">Parrainer via CanadaHelps <span class="arr">↗</span></span></div>
+      </a>
+      <a class="pillar reveal" data-delay="1" href="{{ site.donateFr }}" rel="noopener" style="min-height:460px">
+        {% img "camps/dental-camp.webp", "Un camp dentaire", "(min-width: 860px) 50vw, 100vw" %}
+        <span class="pillar__n">{{ icon("tooth") }}</span>
+        <div class="pillar__body"><h3>Parrainer un camp dentaire</h3><p>Votre parrainage passe par notre portail de dons pour un soutien immédiat.</p><span class="btn btn--red mt-m">Parrainer via CanadaHelps <span class="arr">↗</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

@@ -1,0 +1,75 @@
+---
+title: Sponsor a Patient
+description: Sponsoring one person allows them to receive medical care that improves their quality of life. Meet Reshma and Sarthak, two patients whose lives changed in 2016.
+permalink: /sponsorship/
+alt: /fr/parrainage/
+---
+{%- from "macros.njk" import video -%}
+{%- set hero = {
+  stamp: "Sponsorship",
+  title: "Help us give <em>hope</em>.",
+  deck: "Together, we have had an impact on a thousand families.",
+  chips: [ { label: "Reshma", url: "#reshma" }, { label: "Sarthak", url: "#sarthak" } ]
+} -%}
+{% include "partials/phero.njk" %}
+
+<section class="sheet pad" aria-labelledby="why-title">
+  <div class="wrap grid-2">
+    <div>
+      <span class="stamp reveal">Sponsor a patient</span>
+      <h2 class="h2 mt-m reveal" id="why-title">Help us keep breaking the <em>poverty cycle</em>.</h2>
+    </div>
+    <div class="stack-lg reveal" data-delay="1">
+      <p class="lead">Sponsoring one person allows them to receive medical care that will improve their quality of life. Some suffer from handicaps that keep them from working, and even from meeting their basic needs.</p>
+      <p class="muted">For others, a small handicap has a major negative impact on their lives: for example, not being able to get married.</p>
+      <div class="btn-row">
+        <a class="btn btn--red" href="{{ site.donate }}" rel="noopener">Make a donation <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="/contact/">Contact us to sponsor a patient</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--sand pad" aria-labelledby="stories-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Sponsored patients</span>
+      <h2 class="h2 mt-m reveal" id="stories-title">Two lives, <em>changed</em>.</h2>
+    </div>
+
+    <article class="story" id="reshma">
+      <div class="reveal">
+        <h3 class="story__name">Reshma</h3>
+        <figure class="frame mt-m" style="max-width:240px;aspect-ratio:4/5">{% img "stories/reshma.webp", "Reshma, smiling", "240px" %}</figure>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="prose">
+          <p>In 2016, we changed Reshma’s life. Reshma is a 14-year-old girl from a village 22 kilometres from Julia Hospital, the oldest of three children. Her father drives a taxi and her mother is a farmer.</p>
+          <p>Reshma’s hands were burned at the age of eight months when she touched a piece of coal in the kitchen. The accident cost her the use of her hands, preventing her from writing and ruining her chances of getting married. When she was ten, her family paid 30,000 rupees (US $450) to a private hospital in Mumbai for surgery that, unfortunately, did not work.</p>
+          <p>The Freedom from Poverty Foundation met the family in 2015 to evaluate her. During the 2016 mission, the Foundation’s surgeons removed the scar contractures and realigned her fingers using skin-graft techniques and orthopedic equipment.</p>
+          <p><strong>Today, Reshma is able to write in school.</strong> She now hopes to achieve her greatest dream: becoming a computer engineer.</p>
+        </div>
+        <h4 class="stamp mt-l">Before / after</h4>
+        <div class="mt-s">{{ video("oUB1GurIC9A", "FFPF patient Reshma", lang) }}</div>
+      </div>
+    </article>
+
+    <article class="story" id="sarthak">
+      <div class="reveal">
+        <h3 class="story__name">Sarthak</h3>
+        <figure class="frame mt-m" style="max-width:240px;aspect-ratio:4/5">{% img "stories/sarthak.webp", "Sarthak at Julia Hospital", "240px" %}</figure>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="prose">
+          <p>In 2016, we changed Sarthak’s life. Sarthak is a 14-year-old schoolboy. At the age of ten, he was hit by a car and seriously injured. He was taken to a hospital in Pune, where he underwent surgery on his forearm.</p>
+          <p>Unfortunately, the operation was not successful, because his family could not afford the postoperative care. The bones in his wrist continued to grow out of alignment, and he lost mobility in his hand and wrist.</p>
+          <p><strong>The operation he received at Julia Hospital from the Freedom from Poverty Foundation gave him back the use of his hand.</strong></p>
+        </div>
+        <h4 class="stamp mt-l">Before / after</h4>
+        <div class="mt-s">{{ video("JdCXcpm84is", "FFPF patient Sarthak", lang) }}</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

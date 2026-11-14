@@ -1,0 +1,17 @@
+{#- Lists all posts for the page language, grouped by year. -#}
+{%- set L = i18n[lang] -%}
+{%- set list = collections.news_fr if lang == "fr" else collections.news_en -%}
+<section class="sheet pad">
+  <div class="wrap">
+    {%- set years = [] -%}
+    {%- for p in list %}{% if (p.date | year) not in years %}{% set years = (years.push(p.date | year), years) %}{% endif %}{% endfor -%}
+    {%- asyncEach y in years %}
+    <div class="{% if not loop.first %}mt-xl{% endif %}">
+      <h2 class="news-year reveal">{{ y }}</h2>
+      <div class="news-grid">
+        {%- asyncEach post in list | byYear(y) %}{% include "partials/news-card.njk" %}{% endeach %}
+      </div>
+    </div>
+    {%- endeach %}
+  </div>
+</section>

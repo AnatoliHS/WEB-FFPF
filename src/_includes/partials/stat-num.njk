@@ -1,0 +1,4 @@
+{#- One figure: optional prefix/suffix, counts up via [data-count]. Expects `it`. -#}
+{%- if it.prefix %}<sup class="pre">{{ it.prefix }}</sup>{% endif -%}
+<span data-count="{{ it.count }}"{% if it.plain %} data-plain{% endif %}>{{ it.count if it.plain else (it.count | num(lang)) }}</span>
+{%- if it.suffix %}<sup>{{ it.suffix }}</sup>{% endif -%}

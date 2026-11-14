@@ -1,0 +1,84 @@
+---
+title: 27th Annual Gala — 14 November 2026
+description: The Freedom From Poverty Foundation's 27th Annual Gala, Saturday 14 November 2026 at Le Châteaubriand, Montreal. Tickets, sponsorship and donations.
+permalink: /2026/
+cover: gala/gala-01.jpg
+---
+{%- from "icons.njk" import icon -%}
+{%- set posters = ["01","02","03","04","05","06","07","08","09","10","11","12"] -%}
+
+<header class="sheet sheet--ink" style="padding:150px 0 clamp(56px,7vw,100px)">
+  <div class="wrap grid-2 grid-2--center">
+    <div>
+      <span class="stamp" data-load="1"><span class="live-dot" aria-hidden="true"></span>Saturday 14 November 2026 · 6:00 pm</span>
+      <h1 class="display mt-m" data-load="2" style="font-size:clamp(2.8rem,6vw,5.6rem)">The <em>27th</em> Annual Gala.</h1>
+      <p class="lead mt-m" data-load="3">Creating pathways to a brighter future. Join the Freedom From Poverty Foundation at Le Châteaubriand, Montreal.</p>
+      <div class="tiles mt-m" data-load="3">
+        <div class="tile"><small>Venue</small><b>Le Châteaubriand</b><span>{{ site.gala.venueAddress }}</span></div>
+        <div class="tile"><small>Tickets</small><b>$150</b><span>per person · tax receipt for the donation portion</span></div>
+      </div>
+      <div class="btn-row mt-m" data-load="4">
+        <a class="btn btn--red" href="{{ site.gala.ticketsForm }}" rel="noopener">Come on 14 Nov: RSVP <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="/sponsors/">Become a sponsor</a>
+      </div>
+    </div>
+    <div class="carousel" data-load="3" aria-roledescription="carousel" aria-label="Gala posters">
+      <div class="carousel__track" tabindex="0">
+        {%- asyncEach n in posters %}
+        <div class="carousel__slide" role="group" aria-label="Poster {{ loop.index }} of 12">
+          <button data-lightbox="gala" data-full="{% imgUrl 'gala/gala-' + n + '.jpg', 1080 %}" data-alt="27th Annual Gala poster {{ loop.index }} of 12">
+            {% img "gala/gala-" + n + ".jpg", "27th Annual Gala poster " + loop.index + " of 12 — 14 November 2026, Le Châteaubriand", "(min-width: 860px) 420px, 82vw", "", ("eager" if loop.index < 3 else "lazy"), [480, 960] %}
+          </button>
+        </div>
+        {%- endeach %}
+      </div>
+      <div class="carousel__ctrl">
+        <button data-prev aria-label="Previous poster">←</button>
+        <button data-next aria-label="Next poster">→</button>
+        <span class="carousel__count" aria-live="polite">01 / 12</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sheet pad" aria-labelledby="ways-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="stamp reveal">Freedom From Poverty Foundation</span>
+      <h2 class="h2 mt-m reveal" id="ways-title">Would you like to make a <em>difference</em>?</h2>
+    </div>
+    <div class="grid-4">
+      <a class="card card--link reveal" href="{{ site.gala.ticketsForm }}" rel="noopener">
+        <span class="icon-badge">{{ icon("calendar") }}</span>
+        <h3 class="h3">Come to the gala</h3>
+        <p class="muted mt-s">Reserve your place for 14 November. Tables of 10 available.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">RSVP form <span class="arr">↗</span></span>
+      </a>
+      <a class="card card--link reveal" data-delay="1" href="{{ site.donate }}" rel="noopener">
+        <span class="icon-badge">{{ icon("heart") }}</span>
+        <h3 class="h3">Donate</h3>
+        <p class="muted mt-s">Can’t attend? Give online through CanadaHelps.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">Donate here <span class="arr">↗</span></span>
+      </a>
+      <a class="card card--link reveal" data-delay="2" href="/sponsors/">
+        <span class="icon-badge">{{ icon("hands") }}</span>
+        <h3 class="h3">Sponsor</h3>
+        <p class="muted mt-s">Become a sponsor of the 27th Annual Dinner.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">Sponsor page <span class="arr">→</span></span>
+      </a>
+      <a class="card card--link reveal" data-delay="3" href="{{ site.gala.interestForm }}" rel="noopener">
+        <span class="icon-badge">{{ icon("users") }}</span>
+        <h3 class="h3">Get involved</h3>
+        <p class="muted mt-s">Tell us how you’d like to help, and we’ll be in touch.</p>
+        <span class="link" style="margin-top:auto;padding-top:24px">Interest form <span class="arr">↗</span></span>
+      </a>
+    </div>
+    <div class="btn-row mt-l reveal" style="justify-content:center">
+      <a class="btn btn--ghost" href="{{ site.social.instagram }}" rel="noopener">Instagram</a>
+      <a class="btn btn--ghost" href="{{ site.social.facebook }}" rel="noopener">Facebook</a>
+      <a class="btn btn--ghost" href="{{ site.social.youtube }}" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/donate-cta.njk" %}

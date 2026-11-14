@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Dr. Shivendra Dwivedi",
+    "photo": "board/shivendra-dwivedi.jpg",
+    "role": { "en": "President", "fr": "Président" },
+    "bio": { "en": "Anesthesiologist, Santa Cabrini Hospital", "fr": "Anesthésiste, Hôpital Santa Cabrini" }
+  },
+  {
+    "name": "Vinod Dargan",
+    "photo": "board/vinod-dargan.jpg",
+    "role": { "en": "Vice President & Secretary", "fr": "Vice-président et secrétaire" },
+    "bio": { "en": "Senior Consultant, Corporate Turnaround", "fr": "Consultant senior en redressement d’entreprise" }
+  },
+  {
+    "name": "Sandeep Sareen",
+    "photo": "board/sandeep-sareen.jpg",
+    "role": { "en": "Treasurer", "fr": "Trésorier" },
+    "bio": { "en": "CPA, CA, Director, Sales Tax Recovery", "fr": "CPA, CA, directeur, recouvrement des taxes de vente" }
+  },
+  {
+    "name": "Dr. Yogendra Chaubey",
+    "photo": "board/yogendra-chaubey.jpg",
+    "role": { "en": "Director", "fr": "Directeur" },
+    "bio": { "en": "Professor of Mathematics and Statistics, Concordia University", "fr": "Professeur de mathématiques et de statistique, Université Concordia" }
+  },
+  {
+    "name": "Dr. Rajesh Kumar Tyagi",
+    "photo": "board/rajesh-kumar-tyagi.webp",
+    "role": { "en": "Director", "fr": "Directeur" },
+    "bio": { "en": "Entrepreneur", "fr": "Entrepreneur" }
+  },
+  {
+    "name": "Kumaresan Muthukrishnan",
+    "photo": "board/kumaresan-muthukrishnan.jpg",
+    "role": { "en": "Director", "fr": "Directeur" },
+    "bio": { "en": "Entrepreneur", "fr": "Entrepreneur" }
+  },
+  {
+    "name": "Alexander D. Somma",
+    "photo": "board/alexander-somma.jpg",
+    "role": { "en": "Director", "fr": "Directeur" },
+    "bio": { "en": "Consultant, Creative Solutions and Education", "fr": "Consultant, solutions créatives et éducation" }
+  }
+]

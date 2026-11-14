@@ -1,0 +1,20 @@
+{#- Inner-page header: type first, with an optional small framed photo.
+    Set `hero` = { img, alt, stamp, title, deck, chips: [{label,url}] } before including.
+    Only pass `img` for photos at least ~800px wide; the frame is at most 400px. -#}
+<header class="sheet phero{% if not hero.img %} phero--text{% endif %}">
+  <div class="phero__body">
+    <div>
+      {%- if hero.stamp %}<span class="stamp" data-load="1">{{ hero.stamp }}</span>{% endif %}
+      <h1 class="h1 phero__title" data-load="2">{{ hero.title | safe }}</h1>
+      {%- if hero.deck %}<p class="phero__deck" data-load="3">{{ hero.deck | safe }}</p>{% endif %}
+      {%- if hero.chips %}
+      <nav class="chips" data-load="4" aria-label="{{ 'Sur cette page' if lang == 'fr' else 'On this page' }}">
+        {%- for c in hero.chips %}<a class="chip" href="{{ c.url }}">{{ c.label }}</a>{% endfor %}
+      </nav>
+      {%- endif %}
+    </div>
+    {%- if hero.img %}
+    <figure class="phero__media" data-load="3">{% img hero.img, hero.alt or "", "(min-width: 860px) 400px, 320px", "", "eager", [400, 800] %}</figure>
+    {%- endif %}
+  </div>
+</header>

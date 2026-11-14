@@ -1,0 +1,79 @@
+---
+layout: base.njk
+---
+{%- from "macros.njk" import video as ytVideo -%}
+{%- set L = i18n[lang] -%}
+{%- set list = collections.news_fr if lang == "fr" else collections.news_en -%}
+{%- set newsUrl = "/fr/nouvelles/" if lang == "fr" else "/news/" -%}
+{%- set newer = list | getPreviousCollectionItem(page) -%}
+{%- set older = list | getNextCollectionItem(page) -%}
+<article class="sheet pad" style="padding-top:0">
+  <header class="article-head">
+    <a class="chip" href="{{ newsUrl }}">← {{ L.backToNews }}</a>
+    <div class="mt-m"><span class="stamp">{{ kind }}</span></div>
+    <h1 class="h1">{{ title }}</h1>
+    <div class="article-meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | date(lang, L.dateFmt) }}</time>
+      {%- if alt %}<a class="inline-link" href="{{ alt }}" lang="{{ 'en' if lang == 'fr' else 'fr' }}">{{ 'Read in English' if lang == 'fr' else 'Lire en français' }}</a>{% endif %}
+    </div>
+  </header>
+
+  {%- if video %}
+  <div class="article-cover">{{ ytVideo(video, title, lang) }}</div>
+  {%- elif cover %}
+  <div class="article-cover"><figure class="natural">{% img cover, title, "(min-width: 1024px) 1024px, 100vw", "", "eager", [480, 1024] %}</figure></div>
+  {%- endif %}
+
+  <div class="article-body">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {%- if figures %}
+    {%- asyncEach f in figures %}
+    <figure class="mt-l"><button class="frame" style="width:100%;cursor:zoom-in" data-lightbox="fig" data-full="{% imgUrl f, 1600 %}" data-alt="{{ title }}">{% img f, "", "(min-width: 760px) 760px, 100vw" %}</button></figure>
+    {%- endeach %}
+    {%- endif %}
+
+    {%- if team %}
+    <section class="mt-xl" aria-labelledby="team-h">
+      <span class="stamp">{{ 'L’équipe' if lang == 'fr' else 'The team' }}</span>
+      <h2 class="h3 mt-s" id="team-h">{{ 'Les membres de la mission' if lang == 'fr' else 'Mission members' }}</h2>
+      {%- if team[0].photo %}
+      <div class="board mt-m" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+        {%- asyncEach m in team %}
+        <div class="person">
+          <div class="person__img" style="aspect-ratio:4/3">{% img m.photo, m.name, "200px", "", "lazy", [400] %}</div>
+          <h3 style="font-size:1.05rem">{{ m.name }}</h3>
+          <p>{{ m.role }}</p>
+        </div>
+        {%- endeach %}
+      </div>
+      {%- else %}
+      <ul class="roster mt-m" role="list">
+        {%- for m in team %}<li><b>{{ m.name }}</b><span>{{ m.role }}</span></li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </section>
+    {%- endif %}
+
+    {%- if gallery %}
+    <section class="mt-xl" aria-labelledby="gal-h">
+      <span class="stamp" id="gal-h">{{ L.photos }}</span>
+      <div class="gallery mt-m" style="columns:3 160px">
+        {%- asyncEach g in gallery %}
+        <button data-lightbox="gal" data-full="{% imgUrl g, 480 %}" data-alt="{{ title }}">{% img g, "", "260px", "", "lazy", [300] %}</button>
+        {%- endeach %}
+      </div>
+    </section>
+    {%- endif %}
+
+    <hr class="divider">
+    <nav class="article-nav" aria-label="{{ 'Autres articles' if lang == 'fr' else 'More news' }}">
+      {%- if older %}<a class="prev" href="{{ older.url }}"><small>← {{ L.olderPost }}</small><b>{{ older.data.title }}</b></a>{% endif %}
+      {%- if newer %}<a class="next" href="{{ newer.url }}"><small>{{ L.newerPost }} →</small><b>{{ newer.data.title }}</b></a>{% endif %}
+    </nav>
+  </div>
+</article>
+
+{% include "partials/donate-cta.njk" %}

@@ -1,0 +1,24 @@
+{
+  "en": {
+    "title": "By the numbers",
+    "lead": "Founded in 1988 by Prof. T. D. Dwivedi of Concordia University, the Foundation has grown from a single school in Uttar Pradesh into <em>surgical and dental camps</em> run entirely by volunteers.",
+    "link": { "label": "Our story", "url": "/about-us/" },
+    "items": [
+      { "when": "1988", "count": 1988, "plain": true, "label": "Year the Foundation began", "detail": "Started by Prof. T. D. Dwivedi with a school in his home village, Barhiya." },
+      { "when": "1988 – 2008", "count": 60000, "suffix": "+", "label": "Patients treated by our mobile clinics", "detail": "Alongside cataract surgery camps with the Eye Foundation of America." },
+      { "when": "2023", "count": 1000, "suffix": "+", "label": "Patients treated in one year", "detail": "Across 5 surgical camps and many clinics at Julia Hospital, Jamkhed." },
+      { "when": "Feb 2024", "count": 650, "prefix": "~", "label": "Dental and surgical cases in six days", "detail": "The Dwivedi-Sareen surgical and Subhash Khanna dental camps." }
+    ]
+  },
+  "fr": {
+    "title": "En chiffres",
+    "lead": "Fondée en 1988 par le professeur T. D. Dwivedi de l’Université Concordia, la Fondation est passée d’une seule école en Uttar Pradesh à des <em>camps chirurgicaux et dentaires</em> menés entièrement par des bénévoles.",
+    "link": { "label": "Notre histoire", "url": "/fr/a-propos/" },
+    "items": [
+      { "when": "1988", "count": 1988, "plain": true, "label": "Année de fondation", "detail": "Lancée par le professeur T. D. Dwivedi avec une école dans son village natal, Barhiya." },
+      { "when": "1988 – 2008", "count": 60000, "suffix": "+", "label": "Patients traités par nos cliniques mobiles", "detail": "En plus de camps de chirurgie des cataractes avec l’Eye Foundation of America." },
+      { "when": "2023", "count": 1000, "suffix": "+", "label": "Patients traités en une année", "detail": "Lors de 5 camps chirurgicaux et de nombreuses cliniques à l’hôpital Julia, Jamkhed." },
+      { "when": "Févr. 2024", "count": 650, "prefix": "~", "label": "Cas dentaires et chirurgicaux en six jours", "detail": "Les camps chirurgical Dwivedi-Sareen et dentaire Subhash Khanna." }
+    ]
+  }
+}

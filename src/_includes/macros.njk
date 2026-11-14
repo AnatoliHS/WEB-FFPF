@@ -1,0 +1,11 @@
+{#- Shared building blocks. Import with:
+    {% from "macros.njk" import video, newsCard with context %} -#}
+
+{#- YouTube facade: shows a local thumbnail, loads the player on click. -#}
+{%- macro video(id, label, lang = "en", cls = "") -%}
+<div class="video {{ cls }}" data-yt="{{ id }}" data-title="{{ label }}" role="button" tabindex="0" aria-label="{{ 'Lire la vidéo' if lang == 'fr' else 'Play video' }}: {{ label }}">
+  <img src="/assets/video/{{ id }}.jpg" alt="" loading="lazy" decoding="async">
+  <span class="video__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+  {%- if label %}<span class="video__label">{{ label }}</span>{% endif %}
+</div>
+{%- endmacro -%}

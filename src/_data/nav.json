@@ -1,0 +1,206 @@
+{
+  "en": [
+    {
+      "label": "About",
+      "url": "/about-us/",
+      "children": [
+        {
+          "label": "Humble beginning",
+          "url": "/about-us/#humble"
+        },
+        {
+          "label": "Our vision",
+          "url": "/about-us/#vision"
+        },
+        {
+          "label": "Our values",
+          "url": "/about-us/#values"
+        },
+        {
+          "label": "Partnerships",
+          "url": "/about-us/#partner"
+        },
+        {
+          "label": "Board of directors",
+          "url": "/about-us/#board"
+        }
+      ],
+      "img": "about/vision-crhp.webp"
+    },
+    {
+      "label": "Camps",
+      "url": "/mission/",
+      "children": [
+        {
+          "label": "2025 camps",
+          "url": "/mission/#camps-2025"
+        },
+        {
+          "label": "2024 camps",
+          "url": "/mission/#camps-2024"
+        },
+        {
+          "label": "2023 camp",
+          "url": "/mission/#camps-2023"
+        },
+        {
+          "label": "2020 camp",
+          "url": "/mission/#camps-2020"
+        },
+        {
+          "label": "Since 1988",
+          "url": "/mission/#timeline"
+        },
+        {
+          "label": "Patient stories",
+          "url": "/sponsorship/"
+        }
+      ],
+      "img": "camps/surgical-camp.webp"
+    },
+    {
+      "label": "Get involved",
+      "url": "/get-involved/",
+      "children": [
+        {
+          "label": "Volunteer",
+          "url": "/get-involved/#volunteer"
+        },
+        {
+          "label": "How to apply",
+          "url": "/get-involved/#apply"
+        },
+        {
+          "label": "Fundraising dinner",
+          "url": "/get-involved/#fundraising"
+        },
+        {
+          "label": "Sponsorship",
+          "url": "/get-involved/#sponsorship"
+        },
+        {
+          "label": "Sponsor the 2026 dinner",
+          "url": "/sponsors/"
+        }
+      ],
+      "img": "involve/volunteers.jpg"
+    },
+    {
+      "label": "Gala 2026",
+      "url": "/2026/",
+      "img": "gala/gala-01.jpg"
+    },
+    {
+      "label": "News",
+      "url": "/news/",
+      "img": "home/team-jamkhed.webp"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/",
+      "img": "about/julia-hospital.jpg"
+    }
+  ],
+  "fr": [
+    {
+      "label": "À propos",
+      "url": "/fr/a-propos/",
+      "children": [
+        {
+          "label": "Notre histoire",
+          "url": "/fr/a-propos/#histoire"
+        },
+        {
+          "label": "Vision",
+          "url": "/fr/a-propos/#vision"
+        },
+        {
+          "label": "Les valeurs",
+          "url": "/fr/a-propos/#valeurs"
+        },
+        {
+          "label": "Partenariats",
+          "url": "/fr/a-propos/#partenariat"
+        },
+        {
+          "label": "Conseil d’administration",
+          "url": "/fr/a-propos/#conseil"
+        }
+      ],
+      "img": "about/vision-crhp.webp"
+    },
+    {
+      "label": "Missions",
+      "url": "/fr/mission/",
+      "children": [
+        {
+          "label": "Camps 2025",
+          "url": "/fr/mission/#camps-2025"
+        },
+        {
+          "label": "Camps 2024",
+          "url": "/fr/mission/#camps-2024"
+        },
+        {
+          "label": "Camp 2023",
+          "url": "/fr/mission/#camps-2023"
+        },
+        {
+          "label": "Camp 2020",
+          "url": "/fr/mission/#camps-2020"
+        },
+        {
+          "label": "Depuis 1988",
+          "url": "/fr/mission/#historique"
+        },
+        {
+          "label": "Patients parrainés",
+          "url": "/fr/parrainage/"
+        }
+      ],
+      "img": "camps/surgical-camp.webp"
+    },
+    {
+      "label": "S’impliquer",
+      "url": "/fr/simpliquer/",
+      "children": [
+        {
+          "label": "Devenez bénévole",
+          "url": "/fr/simpliquer/#benevole"
+        },
+        {
+          "label": "Comment s’inscrire?",
+          "url": "/fr/simpliquer/#inscrire"
+        },
+        {
+          "label": "Souper-bénéfice",
+          "url": "/fr/simpliquer/#collecte"
+        },
+        {
+          "label": "Parrainage",
+          "url": "/fr/simpliquer/#parrainage"
+        },
+        {
+          "label": "Commanditer le souper 2026",
+          "url": "/sponsors/"
+        }
+      ],
+      "img": "involve/volunteers.jpg"
+    },
+    {
+      "label": "Gala 2026",
+      "url": "/2026/",
+      "img": "gala/gala-01.jpg"
+    },
+    {
+      "label": "Nouvelles",
+      "url": "/fr/nouvelles/",
+      "img": "home/team-jamkhed.webp"
+    },
+    {
+      "label": "Nous joindre",
+      "url": "/fr/nous-joindre/",
+      "img": "about/julia-hospital.jpg"
+    }
+  ]
+}

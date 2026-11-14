@@ -1,0 +1,17 @@
+{%- set L = i18n[lang] -%}
+<section class="sheet sheet--red pad" aria-labelledby="cta-title">
+  <div class="wrap cta">
+    <div>
+      <span class="stamp">{{ L.donate }}</span>
+      <h2 class="cta__title mt-m" id="cta-title">{{ ctaTitle or L.donateHead | safe }}</h2>
+    </div>
+    <div class="stack-lg">
+      <p>{{ ctaText or L.donatePitch }}</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="{{ site.donateFr if lang == 'fr' else site.donate }}" rel="noopener">{{ L.donateNow }} <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="{{ '/fr/simpliquer/' if lang == 'fr' else '/get-involved/' }}">{{ 'D’autres façons d’aider' if lang == 'fr' else 'Other ways to help' }}</a>
+      </div>
+      <p class="small" style="opacity:.75">{{ L.taxReceipt }}</p>
+    </div>
+  </div>
+</section>

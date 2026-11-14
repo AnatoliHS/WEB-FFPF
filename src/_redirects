@@ -1,0 +1,95 @@
+# Cloudflare Pages redirects — keep old ffpf.org links working.
+
+# Donations go to CanadaHelps
+/donate              https://www.canadahelps.org/en/charities/la-fondation-de-la-liberation-de-la-pauvrete-inc/  302
+/donate/             https://www.canadahelps.org/en/charities/la-fondation-de-la-liberation-de-la-pauvrete-inc/  302
+/fr/donner           https://www.canadahelps.org/fr/organismesdebienfaisance/la-fondation-de-la-liberation-de-la-pauvrete-inc/  302
+/fr/donner/          https://www.canadahelps.org/fr/organismesdebienfaisance/la-fondation-de-la-liberation-de-la-pauvrete-inc/  302
+/donner              https://www.canadahelps.org/fr/organismesdebienfaisance/la-fondation-de-la-liberation-de-la-pauvrete-inc/  302
+
+# Old French home and section URLs
+/fr/home-fr          /fr/  301
+/fr/home-fr/         /fr/  301
+/fr/a-propos         /fr/a-propos/  301
+/fr/mission          /fr/mission/  301
+/fr/simpliquer       /fr/simpliquer/  301
+/fr/covid-19         /fr/covid-19/  301
+/fr/article/2024/02/06/mission-ffpf-2023-jour-3/  /fr/article/2024/02/06/mission-ffpf-2024-jour-3/  301
+
+# Old English pages
+/about-us            /about-us/  301
+/mission             /mission/  301
+/get-involved        /get-involved/  301
+/sponsorship         /sponsorship/  301
+/article/2020/covid-19-en  /article/2020/covid-19-en/  301
+/article/2024/02/04/       /article/2024/02/04/feb-4-2024/  301
+/sponsorship-tag/*   /get-involved/#sponsorship  301
+/fr/sponsorship-tag/*  /fr/simpliquer/#parrainage  301
+/comments/feed/*     /news/  301
+/feed/*              /news/  301
+
+# Old blog posts (WordPress date URLs) and archive pages
+/2018/05/04/fundraising-dinner/  /article/2018/05/04/fundraising-dinner/  301
+/2018/11/05/up-coming-mission-december-2018/  /article/2018/11/05/up-coming-mission-december-2018/  301
+/2019/09/28/2019-fundraising-dinner-freedom-from-poverty-foundation/  /article/2019/09/28/2019-fundraising-dinner-freedom-from-poverty-foundation/  301
+/2019/09/29/up-comming-mission-february-2020/  /article/2019/09/29/upcoming-mission-february-2020/  301
+/2020/11/09/22nd-annual-freedom-from-poverty-foundation/  /article/2020/11/09/22nd-annual-freedom-from-poverty-foundation/  301
+/2020/11/12/23nd-annual-freedom-from-poverty-foundation-fundraising-dinner/  /article/2020/11/12/23rd-annual-fundraising-dinner-deferred/  301
+/2020/11/17/subhash-khanna-mission-2020/  /article/2020/11/17/subhash-khanna-mission-2020/  301
+/2022/09/27/mission-scheduled-for-february-2023/  /article/2022/09/27/mission-scheduled-for-february-2023/  301
+/2022/09/28/23rd-annual-freedom-from-poverty-foundation-dinner-saturday-november-5-2022/  /article/2022/09/28/23rd-annual-freedom-from-poverty-foundation-dinner-saturday-november-5-2022/  301
+/2023/05/15/24th-annual-freedom-from-poverty-foundation-dinner-saturday-november-11-2023/  /article/2023/05/15/24th-annual-freedom-from-poverty-foundation-dinner-saturday-november-11-2023/  301
+/2023/05/15/upcoming-february-2024-mission/  /article/2023/05/15/upcoming-february-2024-mission/  301
+/2023/06/23/merci-mr-suvagya-vasishta-arva-pour-votre-soutien/  /article/2023/06/23/thank-you-mr-suvagya-vasishta-arya/  301
+/2023/06/23/since-2009/  /article/2023/06/23/since-2009/  301
+/2023/09/29/24th-annual-freedom-from-poverty-foundation-dinner-saturday-november-11-2023-2/  /article/2023/09/29/24th-annual-dinner-november-11-2023/  301
+/2024/02/04/feb-4th-day-one-of-the-mission/  /article/2024/02/04/feb-4-2024/  301
+/2024/02/05/feb-5-2024/  /article/2024/02/05/feb-5-2024/  301
+/2024/02/06/feb-6-2024/  /article/2024/02/06/feb-6-2024/  301
+/2024/02/08/feb-7-2024/  /article/2024/02/07/feb-7-2024/  301
+/2024/02/09/feb-8-2024/  /article/2024/02/08/feb-8-2024/  301
+/2024/02/09/feb-9-2024/  /article/2024/02/09/feb-9-2024/  301
+/2024/08/12/25th-annual-fundraising-dinner/  /article/2024/08/12/25th-annual-fundraising-dinner/  301
+/fr/2018/11/27/activite-de-financement/  /fr/article/2018/11/27/activite-de-financement/  301
+/fr/2018/11/27/mission-a-venir-decembre-2018/  /fr/article/2018/11/27/mission-a-venir-decembre-2018/  301
+/fr/2019/09/28/activite-de-financement-2/  /fr/article/2019/09/28/activite-de-financement-2019/  301
+/fr/2019/09/29/mission-a-venir-fevrier-2020/  /fr/article/2019/09/29/mission-a-venir-fevrier-2020/  301
+/fr/2020/11/12/22e-edition-annuelle-de-la-freedom-from-poverty-foundation-diner-de-collecte-de-fonds/  /fr/article/2020/11/12/22e-diner-annuel-de-collecte-de-fonds/  301
+/fr/2020/11/12/23e-diner-annuel-de-collecte-de-fonds-de-la-freedom-from-poverty-foundation/  /fr/article/2020/11/12/23e-diner-annuel-reporte/  301
+/fr/2020/11/17/la-mission-subhash-khanna-2020/  /fr/article/2020/11/17/la-mission-subhash-khanna-2020/  301
+/fr/2022/09/27/mission-prevue-en-fevrier-2023/  /fr/article/2022/09/27/mission-fevrier-2023/  301
+/fr/article/2022/09/27/mission-fevrier-2023  /fr/article/2022/09/27/mission-fevrier-2023/  301
+/fr/2022/09/28/*  /fr/article/2022/09/28/23e-souper-benefice-annuel-5-novembre-2022/  301
+/fr/2023/05/15/le-24e-diner-annuel-souper-annuel-de-la-fondation-freedom-from-poverty-samedi-11-novembre-2023/  /fr/article/2023/05/15/24e-diner-annuel-11-novembre-2023/  301
+/fr/2023/05/15/mission-prevue-en-fevrier-2024/  /fr/article/2023/05/15/mission-prevue-en-fevrier-2024/  301
+/fr/2023/06/23/15591/  /fr/article/2023/06/23/merci-mr-suvagya-vasishta-arya/  301
+/fr/2023/09/29/24e-diner/  /fr/article/2023/09/29/24e-diner/  301
+/fr/2024/02/04/mission-ffpf-2024-jour-1/  /fr/article/2024/02/04/mission-ffpf-2024-jour-1/  301
+/fr/2024/02/05/mission-ffpf-2024-jour-2/  /fr/article/2024/02/05/mission-ffpf-2024-jour-2/  301
+/fr/2024/02/06/mission-ffpf-2024-jour-3/  /fr/article/2024/02/06/mission-ffpf-2024-jour-3/  301
+/fr/2024/02/08/mission-ffpf-2024-jour-4/  /fr/article/2024/02/08/mission-ffpf-2024-jour-4/  301
+/fr/2024/02/09/ffpf-mission-jour-5-2024/  /fr/article/2024/02/09/ffpf-mission-jour-5-2024/  301
+/fr/2024/02/09/ffpf-mission-jour-6-2024/  /fr/article/2024/02/09/ffpf-mission-jour-6-2024/  301
+/fr/2024/08/12/*  /fr/article/2024/08/12/25e-diner-annuel-16-novembre-2024/  301
+
+# Old monthly archive pages
+/article/2024/02/  /news/  301
+/fr/article/2024/02/  /fr/nouvelles/  301
+/article/2023/09/  /news/  301
+/fr/article/2023/09/  /fr/nouvelles/  301
+/article/2023/06/  /news/  301
+/fr/article/2023/06/  /fr/nouvelles/  301
+/article/2023/05/  /news/  301
+/fr/article/2023/05/  /fr/nouvelles/  301
+/article/2022/09/  /news/  301
+/fr/article/2022/09/  /fr/nouvelles/  301
+/article/2020/11/  /news/  301
+/fr/article/2020/11/  /fr/nouvelles/  301
+/article/2019/09/  /news/  301
+/fr/article/2019/09/  /fr/nouvelles/  301
+/article/2018/11/  /news/  301
+/fr/article/2018/11/  /fr/nouvelles/  301
+/article/2018/05/  /news/  301
+/fr/article/2018/05/  /fr/nouvelles/  301
+/article/2024/02/page/*  /news/  301
+/fr/article/2024/02/page/*  /fr/nouvelles/  301
