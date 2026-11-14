@@ -1,0 +1,24 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for p in collections.all | sort(false, false, "url") %}
+{%- if p.url and not p.data.noindex and p.url.endsWith("/") %}
+  {%- set enUrl = p.data.alt if p.data.lang == "fr" else p.url %}
+  <url>
+    <loc>{{ site.url }}{{ p.url }}</loc>
+    {%- if "/article/" in p.inputPath %}
+    <lastmod>{{ p.date | isoDate }}</lastmod>
+    {%- endif %}
+    {%- if p.data.alt %}
+    <xhtml:link rel="alternate" hreflang="{{ p.data.lang }}" href="{{ site.url }}{{ p.url }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ 'fr' if p.data.lang == 'en' else 'en' }}" href="{{ site.url }}{{ p.data.alt }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}"/>
+    {%- endif %}
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

@@ -3,43 +3,13 @@
   const root = document.documentElement;
   root.classList.add('js');
 
-  /* ── Intro reel loader → hero. The hero's entrance (is-loaded) waits for the curtain. ── */
-  const loader = document.getElementById('loader');
+  /* ── Intro loader → hero. The hero's entrance (is-loaded) waits for the curtain. ── */
   const startHero = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
-  if (loader && root.classList.contains('intro-on')) {
-    const unused = document.getElementById('intro2'); if (unused) unused.remove();
-    const video = loader.querySelector('video');
-    const bar = loader.querySelector('.loader__bar i');
-    let done = false, raf = 0;
-    const finish = () => {
-      if (done) return; done = true;
-      cancelAnimationFrame(raf);
-      try { sessionStorage.setItem('ffpf-intro', '1'); } catch (e) {}
-      loader.classList.add('is-leaving');
-      setTimeout(startHero, 450);                      // hero rises while the curtain lifts
-      setTimeout(() => { root.classList.remove('intro-on'); loader.remove(); }, 1900);
-    };
-    const track = () => { if (video.duration) bar.style.transform = `scaleX(${Math.min(1, video.currentTime / video.duration)})`; raf = requestAnimationFrame(track); };
-    loader.classList.add('is-playing');
-    video.addEventListener('ended', finish);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }); // keyboard users can still end it
-    // If the reel can't play (autoplay blocked, data saver, slow network), show the poster + logo briefly, then go.
-    let fallback = false;
-    const useFallback = () => {
-      if (fallback || done) return; fallback = true;
-      bar.style.transition = 'transform 2.6s linear'; bar.style.transform = 'scaleX(1)';
-      setTimeout(finish, 2600);
-    };
-    const played = video.play();
-    if (played && played.then) played.then(() => { raf = requestAnimationFrame(track); }).catch(useFallback);
-    setTimeout(() => { if (video.paused || video.currentTime === 0) useFallback(); }, 1300);
-    setTimeout(finish, 9000);                           // safety net if the video stalls mid-way
-  } else if (document.getElementById('intro2') && root.classList.contains('intro-clean')) {
+  if (document.getElementById('intro2') && root.classList.contains('intro-clean')) {
     /* Clean intro: the counter climbs 00 → 99 (fast, then easing to a slow finish) while the verbs roll,
        both finishing together; after a short hold on the last word, everything lifts away into the hero. */
     const intro = document.getElementById('intro2');
     const count = intro.querySelector('.intro2__count');
-    if (loader) loader.remove();
     const we = intro.querySelector('.intro2__we');
     const verbs = [...intro.querySelectorAll('.intro2__reel > span')];
     const DELAY = 450, STEP = 1050, HOLD = 1200;       // a verb every ~1s; rest on the last one before leaving
@@ -78,7 +48,6 @@
     setTimeout(leave, 8000);                            // safety net
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
   } else {
-    if (loader) loader.remove();
     const i2 = document.getElementById('intro2'); if (i2) i2.remove();
     startHero();
   }

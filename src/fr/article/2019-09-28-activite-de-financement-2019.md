@@ -1,4 +1,5 @@
 ---
+description: "Le souper-bénéfice 2019 de la Fondation, le 2 novembre à Montréal : cuisine indienne, bar ouvert et danse, au profit des missions chirurgicales à Jamkhed."
 title: "Souper-bénéfice 2019"
 date: 2019-09-28
 lang: fr

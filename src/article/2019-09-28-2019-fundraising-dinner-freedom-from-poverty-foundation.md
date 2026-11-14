@@ -1,4 +1,5 @@
 ---
+description: "The Foundation's 2019 fundraising dinner, 2 November in Montreal: an evening of Indian cuisine, an open bar and dancing, raising money for surgical missions in Jamkhed."
 title: "2019 Fundraising Dinner – Freedom from Poverty Foundation"
 date: 2019-09-28
 lang: en

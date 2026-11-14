@@ -1,4 +1,5 @@
 ---
+description: "The Foundation's 2018 fundraising dinner, 24 November in Montreal: an evening of Indian cuisine, an open bar and dancing, raising money for surgical missions in Jamkhed."
 title: "2018 Fundraising Dinner"
 date: 2018-05-04
 lang: en

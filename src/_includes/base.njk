@@ -10,20 +10,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title and page.url != "/" and page.url != "/fr/" %}{{ title | striptags }} · {{ site.name }}{% else %}{{ site.name }}{% if lang == "fr" %} · {{ site.nameFr }}{% endif %}{% endif %}</title>
-  <meta name="description" content="{{ description or L.footerLead }}">
+  <title>{% if title and page.url != "/" and page.url != "/fr/" %}{{ title | striptags }} · {{ site.nameFr if lang == "fr" else site.name }}{% else %}{{ site.name }}{% if lang == "fr" %} · {{ site.nameFr }}{% endif %}{% endif %}</title>
+  {%- set metaDesc = (description or summary or L.footerLead) | striptags | trim %}
+  <meta name="description" content="{{ metaDesc }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex, follow">
+  {%- else %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   {%- if alt %}
+  {%- set enUrl = alt if lang == 'fr' else page.url %}
   <link rel="alternate" hreflang="{{ 'en' if lang == 'fr' else 'fr' }}" href="{{ site.url }}{{ alt }}">
   <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}">
+  {%- endif %}
   {%- endif %}
   <meta name="theme-color" content="#15393B">
 
   {%- set ogImg = cover or "home/hero-surgery.webp" %}
   <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
-  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:site_name" content="{{ site.nameFr if lang == 'fr' else site.name }}">
   <meta property="og:title" content="{{ (title or site.name) | striptags }}">
-  <meta property="og:description" content="{{ description or L.footerLead }}">
+  <meta property="og:description" content="{{ metaDesc }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:image" content="{{ site.url }}{% imgUrl ogImg, 1600 %}">
   <meta property="og:locale" content="{{ 'fr_CA' if lang == 'fr' else 'en_CA' }}">
@@ -36,16 +43,12 @@
   {%- if extraCss %}<link rel="stylesheet" href="{{ extraCss }}?v={{ build.version }}">{% endif %}
   {%- if pageClass == "home" %}
   <script>
-    /* Homepage intro: once per visit (add ?intro to replay), never for reduced-motion users.
-       Which one plays comes from site.json "intro" ("video" or "clean"); ?loader=video|clean overrides for previewing. */
+    /* Homepage intro: once per visit (add ?intro to replay), never for reduced-motion users. */
     try {
-      var q = location.search, replay = /[?&]intro\b/.test(q);
-      var mode = (q.match(/[?&]loader=(clean|video)\b/) || [])[1] || '{{ site.intro }}';
-      if ((replay || !sessionStorage.getItem('ffpf-intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.documentElement.classList.add(mode === 'clean' ? 'intro-clean' : 'intro-on');
+      if ((/[?&]intro\b/.test(location.search) || !sessionStorage.getItem('ffpf-intro')) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('intro-clean');
     } catch (e) {}
   </script>
-  <link rel="preload" as="image" href="/assets/reel/ffpf-reel-poster.jpg">
   {%- endif %}
 
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -71,20 +74,6 @@
   <a class="skip" href="#main">{{ L.skip }}</a>
 
   {%- if pageClass == "home" %}
-  <div class="loader" id="loader">
-    <video class="loader__video" muted playsinline preload="none" poster="/assets/reel/ffpf-reel-poster.jpg" aria-hidden="true">
-      <source src="/assets/reel/ffpf-reel-960.mp4" type="video/mp4" media="(max-width: 900px)">
-      <source src="/assets/reel/ffpf-reel-1600.mp4" type="video/mp4">
-    </video>
-    <div class="loader__shade" aria-hidden="true"></div>
-    <div class="loader__brand" aria-hidden="true">
-      <img class="loader__mark" src="/assets/brand/ffpf-mark-192.png" alt="" width="96" height="96">
-      <p class="loader__name"><span>Freedom From</span> <span>Poverty Foundation</span></p>
-      <p class="loader__since">{{ 'Depuis 1988' if lang == 'fr' else 'Since 1988' }}</p>
-    </div>
-    <div class="loader__bar" aria-hidden="true"><i></i></div>
-  </div>
-
   <div class="intro2" id="intro2" aria-hidden="true">
     <div class="intro2__panel">
       <div class="intro2__light v2-glow"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i><i class="v2-orb v2-orb--deep"></i></div>

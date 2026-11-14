@@ -1,0 +1,44 @@
+---
+title: Page not found · Page introuvable
+description: This page could not be found. Cette page est introuvable.
+permalink: /404.html
+pageClass: v2
+noindex: true
+extraCss: /assets/css/v2.css
+eleventyExcludeFromCollections: true
+---
+{%- from "icons.njk" import icon -%}
+<header class="v2-hero" aria-labelledby="nf-title">
+  <div class="v2-hero__panel nf">
+    <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i><i class="v2-orb v2-orb--deep"></i></div>
+
+    <div class="nf__copy">
+      <p class="v2-eyebrow v2-in" style="--d:.1s"><span class="v2-dot"></span>Error 404 · Erreur 404</p>
+      <h1 class="v2-hero__title nf__title" id="nf-title" aria-label="This page took a different road.">
+        <span aria-hidden="true">
+          <span class="v2-line"><span class="v2-w" style="--d:.15s">This</span> <span class="v2-w" style="--d:.22s">page</span> <span class="v2-w" style="--d:.3s">took</span></span>
+          <span class="v2-line"><span class="v2-w" style="--d:.38s">a</span> <span class="v2-w" style="--d:.46s"><em>different</em></span> <span class="v2-w" style="--d:.54s">road.</span></span>
+        </span>
+      </h1>
+      <p class="nf__fr v2-in" style="--d:.7s" lang="fr">Cette page a pris un autre chemin.</p>
+    </div>
+
+    <div class="v2-hero__foot">
+      <p class="v2-hero__deck v2-in" style="--d:.85s">The link may be old or mistyped. Everything is still here: start from the home page or read the latest from the field.<br><span lang="fr" class="nf__deckfr">Le lien est peut-être ancien ou mal saisi. Revenez à l’accueil ou lisez nos nouvelles.</span></p>
+      <div class="v2-hero__cta v2-in" style="--d:.95s">
+        <a class="v2-btn v2-btn--glass" href="/">Home page <i>→</i></a>
+        <a class="v2-btn v2-btn--glass" href="/fr/" lang="fr">Accueil <i>→</i></a>
+        <a class="v2-btn v2-btn--red" href="{{ site.donate }}" rel="noopener">Donate <i>{{ icon("heart") }}</i></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nf { grid-template-rows: 1fr auto; }
+  .nf__copy { align-self: end; }
+  .nf__title { font-size: clamp(2.6rem, min(8.2vw, 15svh), 9.6rem); }
+  .nf__fr { margin-top: clamp(14px, 2svh, 24px); font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 2rem); color: var(--cream-dim); }
+  .nf .v2-hero__foot { padding-right: 0; }
+  .nf__deckfr { display: inline-block; margin-top: 8px; opacity: .8; }
+</style>
