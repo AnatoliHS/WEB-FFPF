@@ -57,7 +57,8 @@
       requestAnimationFrame(f);
     });
     const wait = (ms) => new Promise((res) => setTimeout(res, ms));
-    const W = window.innerWidth, H = window.innerHeight, sc = Math.max(W, H) / 1000, cx = W / 2, cy = H / 2;
+    const ir = intro.getBoundingClientRect();             // the loader's own box: the drawing and the opening share it
+    const W = ir.width || window.innerWidth, H = ir.height || window.innerHeight, sc = Math.max(W, H) / 1000, cx = W / 2, cy = H / 2;
     const squeeze = clamp(W / H, 0.55, 1);                 // keep the drops on screen in portrait
     const A = 66;                                          // half-size of the mark, in loader units
     const circle = (r) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', r); goo.appendChild(c); return c; };
@@ -115,20 +116,33 @@
         P.text.style.opacity = c; P.text.setAttribute('transform', `translate(0 ${lerp(12, 0, c)})`);
       }, (x) => x);
       name.classList.add('is-on');
-      await wait(650);
+      await wait(1150);                                    // let the finished mark and the name be read
       if (done) return;
-      /* the page opens from inside the mark */
+      /* the page opens from inside the mark: the square takes the hero's own colour, then becomes the
+         opening and grows, edges and corner radii together, until it lands exactly on the hero box */
       name.classList.remove('is-on');
-      await tw(260, (k) => { mark.style.opacity = 1 - k; }, out);
+      await tw(180, (k) => { mark.style.opacity = 1 - k; }, out);
       const hole = window.CSS && CSS.supports && CSS.supports('clip-path', 'path(evenodd, "M0 0H1V1H0Z")');
-      if (!hole) { skip(); return; }
-      const rr = A * 0.16 * sc;
-      setTimeout(startHero, 450);                          // the hero's own entrance begins as the page shows
-      await tw(1150, (k) => {
-        const d = lerp(0, Math.max(W, H) / 2 + 2, k), hx = Math.min(W / 2 + 2, d), hy = Math.min(H / 2 + 2, d);
-        const x0 = cx - hx, x1 = cx + hx, y0 = cy - hy, y1 = cy + hy, q = Math.min(lerp(rr, 0, clamp(k * 1.4)), hx, hy);
-        intro.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${x0 + q} ${y0}H${x1 - q}A${q} ${q} 0 0 1 ${x1} ${y0 + q}V${y1 - q}A${q} ${q} 0 0 1 ${x1 - q} ${y1}H${x0 + q}A${q} ${q} 0 0 1 ${x0} ${y1 - q}V${y0 + q}A${q} ${q} 0 0 1 ${x0 + q} ${y0}Z")`;
-        sq.setAttribute('opacity', k < 0.45 ? 1 : Math.max(0, 1 - (k - 0.45) * 3));
+      const box = document.querySelector('.v2-hero__panel') || document.querySelector('header.sheet.intro') || document.querySelector('main > :first-child');
+      if (!hole || !box) { skip(); return; }
+      const rgb = (c) => (c.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+      const mix = (p, q, k) => `rgb(${p.map((v, i) => Math.round(lerp(v, q[i], k))).join(',')})`;
+      const bs = getComputedStyle(box), page = rgb(getComputedStyle(document.body).backgroundColor);
+      const fill = bs.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(bs.backgroundColor) ? rgb(bs.backgroundColor) : page;
+      const red = [236, 27, 36], mist = rgb(getComputedStyle(intro).backgroundColor);
+      const T = box.getBoundingClientRect();
+      const R = { tl: parseFloat(bs.borderTopLeftRadius) || 0, tr: parseFloat(bs.borderTopRightRadius) || 0, br: parseFloat(bs.borderBottomRightRadius) || 0, bl: parseFloat(bs.borderBottomLeftRadius) || 0 };
+      const q0 = A * 0.16 * sc, h0 = A * sc;
+      await tw(300, (k) => { sq.style.fill = mix(red, fill, k); sq.setAttribute('filter', k > 0.6 ? '' : 'url(#intro3-shadow)'); }, io);
+      intro.style.background = mix(mist, mist, 0);
+      setTimeout(startHero, 480);                          // the hero's own entrance begins as the box settles
+      await tw(850, (k) => {
+        const x0 = lerp(cx - h0, T.left, k), x1 = lerp(cx + h0, T.right, k), y0 = lerp(cy - h0, T.top, k), y1 = lerp(cy + h0, T.bottom, k);
+        const lim = Math.min(x1 - x0, y1 - y0) / 2, c = (r) => Math.min(lerp(q0, r, k), lim);
+        const tl = c(R.tl), tr = c(R.tr), br = c(R.br), bl = c(R.bl);
+        intro.style.clipPath = `path(evenodd, "M-2000 -2000H${W + 2000}V${H + 2000}H-2000Z M${x0 + tl} ${y0}H${x1 - tr}A${tr} ${tr} 0 0 1 ${x1} ${y0 + tr}V${y1 - br}A${br} ${br} 0 0 1 ${x1 - br} ${y1}H${x0 + bl}A${bl} ${bl} 0 0 1 ${x0} ${y1 - bl}V${y0 + tl}A${tl} ${tl} 0 0 1 ${x0 + tl} ${y0}Z")`;
+        intro.style.background = mix(mist, page, k);
+        sq.setAttribute('opacity', k < 0.02 ? 1 : 0);
       });
       finish();
     };
