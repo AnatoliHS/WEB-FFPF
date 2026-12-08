@@ -26,15 +26,21 @@
   {%- endif %}
   <meta name="theme-color" content="#15393B">
 
-  {%- set ogImg = cover or "home/hero-surgery.webp" %}
+  {#- Link previews (chat apps, social, messages) always show the FFPF logo card, in the page's language. -#}
+  {%- set ogImg = site.url + "/assets/brand/share-" + ("fr" if lang == "fr" else "en") + ".png" %}
   <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
   <meta property="og:site_name" content="{{ site.nameFr if lang == 'fr' else site.name }}">
   <meta property="og:title" content="{{ (title or site.name) | striptags }}">
   <meta property="og:description" content="{{ metaDesc }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:image" content="{{ site.url }}{% imgUrl ogImg, 1600 %}">
+  <meta property="og:image" content="{{ ogImg }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ 'Logo de la ' + site.nameFr if lang == 'fr' else site.name + ' logo' }}">
   <meta property="og:locale" content="{{ 'fr_CA' if lang == 'fr' else 'en_CA' }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ ogImg }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
