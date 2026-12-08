@@ -49,7 +49,6 @@
     const sine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
     const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const out = (t) => 1 - Math.pow(1 - t, 3);
-    const settle = (t) => { const c = 0.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
     let done = false;
     const tw = (dur, fn, ease = io) => new Promise((res) => {
       const t0 = performance.now();
@@ -61,7 +60,6 @@
     const W = ir.width || window.innerWidth, H = ir.height || window.innerHeight, sc = Math.max(W, H) / 1000, cx = W / 2, cy = H / 2;
     const squeeze = clamp(W / H, 0.55, 1);                 // keep the drops on screen in portrait
     const A = 66;                                          // half-size of the mark, in loader units
-    const circle = (r) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', r); goo.appendChild(c); return c; };
     const setRect = (n, h, rx) => { n.setAttribute('x', -h); n.setAttribute('y', -h); n.setAttribute('width', 2 * h); n.setAttribute('height', 2 * h); n.setAttribute('rx', rx); };
 
     const finish = () => {
@@ -74,12 +72,17 @@
 
     const run = async () => {
       /* drops: start point, size, curl of the path */
-      const D = [[-330, -170, 15, 0.8], [300, -210, 13, -0.7], [-120, -290, 11, 0.6], [360, 120, 16, -0.9], [-280, 200, 14, 0.7], [90, 270, 12, -0.6], [-400, 30, 10, 0.9], [220, -40, 9, -0.5], [-60, 180, 8, 0.5]]
+      const D = [[-330, -170, 16, 0.8], [300, -210, 14, -0.7], [-120, -290, 13, 0.6], [360, 120, 17, -0.9], [-280, 200, 15, 0.7], [90, 270, 13, -0.6], [-400, 30, 12, 0.9], [220, -40, 12, -0.5], [-60, 180, 11, 0.5]]
         .map(([x, y, r, c], i) => ({ x: x * squeeze, y, r, c, s0: 480 + i * 165 }));
       const R0 = 16, RF = 58, TRAVEL = 950, APPEAR = 600;
       const share = (RF * RF - R0 * R0) / D.reduce((s, q) => s + q.r * q.r, 0);
-      const seed = circle(0), C = D.map(() => circle(0));
-      const END = D[D.length - 1].s0 + TRAVEL + 380;
+      /* every drop is a rounded square (same area as the old circle); it turns as it travels and comes in straight */
+      const blob = () => { const n = document.createElementNS(NS, 'rect'); goo.appendChild(n); return n; };
+      const SQ = Math.sqrt(Math.PI) / 2, RR = 0.3;          // circle → square of equal area; corner radius as a share of the half-size
+      const seed = blob(), C = D.map(blob);
+      /* the morph into the square starts while the last drop is still draining in, on the same clock, with
+         an ease that starts from rest, so there's no stall and no jolt between "drop" and "square" */
+      const MS = D[D.length - 1].s0 + TRAVEL * 0.72, MORPH = 780, END = MS + MORPH;
       let rShow = 0, last = 0;
       await tw(END, (k, r) => {
         const now = r * END, dt = now - last; last = now;
@@ -92,19 +95,18 @@
           const x = (1 - e) * (1 - e) * d.x + 2 * (1 - e) * e * mx + Math.sin(now * 0.0016 + i * 1.7) * 6 * still;
           const y = (1 - e) * (1 - e) * d.y + 2 * (1 - e) * e * my + Math.cos(now * 0.0013 + i * 2.3) * 6 * still;
           const f = sm(0.66, 1, t);                          // how much of this drop has joined
-          C[i].setAttribute('cx', x); C[i].setAttribute('cy', y); C[i].setAttribute('r', d.r * grow * Math.sqrt(1 - f));
+          const hs = d.r * SQ * grow * Math.sqrt(1 - f);
+          setRect(C[i], hs, hs * RR); C[i].setAttribute('transform', `translate(${x} ${y}) rotate(${d.c * 50 * (1 - e)})`);
           area += d.r * d.r * share * f;
         });
         rShow += (Math.sqrt(area) - rShow) * (1 - Math.exp(-Math.max(0, dt) / 90));
-        seed.setAttribute('r', rShow);
+        const m = sm(MS, END, now), mr = sm(MS, MS + MORPH * 0.8, now);
+        const h = lerp(rShow * SQ, A, m), rx = lerp(h * RR, A * 0.16, mr);
+        setRect(seed, h, rx); setRect(sq, h, rx);
+        sq.setAttribute('opacity', sm(MS + MORPH * 0.5, END, now));   // the crisp square takes over from the soft one
       }, (x) => x);
       if (done) return;
-      /* the drop becomes the square */
-      const soft = document.createElementNS(NS, 'rect'); goo.appendChild(soft); setRect(soft, rShow, rShow);
-      seed.remove(); C.forEach((c) => c.remove());
-      const r1 = rShow;
-      await tw(700, (k, r) => { const h = lerp(r1, A, k), rx = lerp(r1, A * 0.16, sm(0, 0.8, r)); setRect(soft, h, rx); setRect(sq, h, rx); sq.setAttribute('opacity', sm(0.55, 1, r)); }, settle);
-      goo.style.display = 'none'; sq.setAttribute('opacity', 1);
+      goo.style.display = 'none'; sq.setAttribute('opacity', 1); setRect(sq, A, A * 0.16);
       /* the hands reach in toward each other, the letters rise */
       const s = (2 * A) / 192;
       mark.setAttribute('transform', `translate(${-A} ${-A}) scale(${s})`); mark.style.opacity = 1;

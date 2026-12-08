@@ -3,7 +3,7 @@
    White pages broken up by soft sage and deep forest-green panels.
    Terracotta red is the brand accent; mint is the accent on dark.
    Photos are always framed at (or below) their real resolution.
-   Newsreader (editorial serif) for display, Public Sans for reading.
+   Geist for display, Public Sans for reading.
    ════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -24,8 +24,10 @@
   --line-light: rgba(255, 255, 255, 0.16);
   --dim: rgba(255, 255, 255, 0.74);
 
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --serif: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;   /* the site's display face (as in WEB-AMP) */
+  --italic: var(--serif);                                                                   /* italic words: the same face, slanted */
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: var(--serif);
 
   --inset: 10px;
   --r-sheet: 28px;
@@ -67,11 +69,12 @@ table { border-collapse: collapse; width: 100%; }
 .wrap--narrow { max-width: 880px; }
 
 /* ── Type ──────────────────────────────────────────────────── */
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
-em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--red); }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+em, .em { font-style: italic; color: var(--red); }
 .on-dark em, .sheet--ink em, .sheet--photo em { color: var(--marigold); }
 .sheet--red em { color: var(--paper); }
 .display { font-size: clamp(2.6rem, 6.6vw, 6.4rem); line-height: 0.98; letter-spacing: -0.035em; }
+h1.display { font-family: var(--display); font-weight: 600; letter-spacing: -0.055em; line-height: .94; }
 .h1 { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
 .h2 { font-size: clamp(2rem, 4vw, 3.6rem); }
 .h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.12; }
@@ -242,7 +245,7 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
   .intro .mosaic { order: -1; }
   .intro__grid > div:first-child { padding-left: clamp(0px, 1.5vw, 24px); }
 }
-.intro__title { font-size: clamp(2.6rem, min(14.6cqi, 10.4svh), 7.6rem); line-height: 0.93; letter-spacing: -0.03em; }
+.intro__title { font-size: clamp(2.6rem, min(14.6cqi, 10.4svh), 7.6rem); line-height: 0.93; letter-spacing: -0.055em; }
 .intro .mt-m { margin-top: clamp(14px, 2.4svh, 28px); }
 .intro__deck { margin-top: clamp(14px, 2.4svh, 24px); max-width: 44ch; color: var(--ink-soft); font-size: clamp(1rem, 1.25vw, 1.15rem); }
 .intro .btn-row { margin-top: clamp(18px, 3svh, 30px); }
@@ -331,7 +334,7 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
 .phero__head, .phero > .phero__shot { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 .phero__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 30ch); gap: 24px clamp(32px, 6vw, 96px); align-items: end; }
 .phero--text .phero__head { padding-bottom: clamp(40px, 6vw, 88px); }
-.phero__title { font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 9.4vw, 9.6rem); line-height: .92; letter-spacing: -0.05em; color: var(--ink); }
+.phero__title { font-family: var(--display); font-weight: 600; font-size: clamp(3.4rem, 9.4vw, 9.6rem); line-height: .92; letter-spacing: -0.058em; color: var(--ink); }
 .phero__title em { font-weight: 400; }
 /* each word is masked: room above and to the sides for ascenders and italics, a hard edge at the bottom so nothing peeks before it rises */
 .phero__title .w { display: inline-block; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; clip-path: inset(-.4em -.25em 0 -.25em); }
@@ -471,7 +474,7 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
 
 /* values */
 .value { padding: 30px 0 0; border-top: 1px solid var(--line); }
-.value__n { font-family: var(--serif); font-style: italic; color: var(--red); font-size: 1.1rem; }
+.value__n { font-family: var(--italic); font-style: italic; color: var(--red); font-size: 1.1rem; }
 .value h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-top: 18px; }
 .value p { margin-top: 12px; color: var(--ink-soft); }
 .sheet--ink .value { border-color: var(--line-light); }
@@ -651,7 +654,9 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
 .lang-note { display: inline-block; font-size: .85rem; padding: 6px 12px; border-radius: 999px; background: var(--sand); color: var(--ink-soft); }
 
 .article-head { padding: 150px var(--gutter) 0; max-width: 1100px; margin-inline: auto; }
-.article-head .h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin-top: 20px; max-width: 20ch; }
+.article-head .h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin-top: 20px; max-width: 20ch; font-family: var(--display); font-weight: 600; letter-spacing: -0.05em; line-height: .98; }
+/* headline italic words: the same Geist, slanted */
+.phero__title em, h1.display em, .article-head .h1 em, .v2-hero__title em { font-style: italic; padding-right: .06em; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; color: var(--ink-mute); font-size: .95rem; }
 .article-cover { margin: clamp(32px, 5vw, 64px) auto 0; max-width: 1240px; padding-inline: var(--gutter); }
 .article-cover { display: flex; justify-content: center; }
@@ -779,11 +784,14 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
 .article-cover .natural img { max-height: 78vh; }
 
 /* Display figures and headings share the serif weight */
-.stat b, .tile b, .tl-year, .camp__year, .story__name, .news-year, .quote, .cta__title, .menu__link, .footer__word, .article-nav b, .compare thead th b { font-weight: 500; }
+/* Geist weights: headings and big figures 600, titles and labels 500, reading text 400 */
+.stat b, .tl-year, .camp__year, .news-year, .cta__title, .footer__word, .tline__num { font-weight: 600; }
+.tile b, .story__name, .menu__link, .article-nav b, .compare thead th b, .tl-fig b, .reach b, .cmap__name { font-weight: 500; }
+.quote { font-weight: 400; }
 .h4 { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
 .sheet--sand .card, .sheet--sand .tile, .sheet--sand .compare { background: #FFFFFF; }
 /* Sized off the footer's content width (text is ~14.7em wide), so it always fits edge to edge */
-.footer__word { font-size: 4.9vw; font-size: 6.65cqi; font-variation-settings: "opsz" 72; }
+.footer__word { font-size: 4.9vw; font-size: 6.65cqi; }
 
 
 /* Full-screen menu: phones get an accordion; desktop gets the hover-image layout */
@@ -805,13 +813,16 @@ em, .em { font-family: var(--serif); font-style: italic; font-weight: 500; color
   .menu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: clamp(40px, 5vw, 88px); align-content: stretch; padding-top: 100px; padding-bottom: 24px; }
   .menu__list { grid-column: 1; grid-row: 1; align-self: center; }
   .menu__list > li { border-top: 0; }
-  .menu__link { padding: 4px 0; font-size: clamp(1.8rem, min(3.4vw, 5svh), 3.3rem); color: rgba(255,255,255,.38); transition: color .35s, transform .5s var(--ease); }
+  .menu__link { padding: 4px 0; font-size: clamp(2.2rem, min(4.4vw, 6.4svh), 4.4rem); color: rgba(255,255,255,.38); transition: color .35s, transform .5s var(--ease); }
   .menu__item.is-active .menu__link { color: #fff; transform: translateX(10px); }
   /* the hovered section's sub-links appear in one shared area under the list (no layout shift) */
-  .menu__list { position: relative; padding-bottom: 6.2rem; }
-  .menu__sub { position: absolute; left: 44px; right: 0; bottom: 0; height: 5.2rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px 18px; padding-top: 14px; border-top: 1px solid var(--line-light); visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .45s var(--ease), visibility 0s .35s; }
+  /* sub-links open in a column to the right of the links, level with the hovered one, so reaching them is a
+     move sideways that never crosses another link; the list is as wide as its longest link so the column lines up */
+  .menu__list { width: fit-content; }
+  .menu__list > li { position: relative; }
+  .menu__sub { position: absolute; left: 100%; top: 0; width: max-content; display: flex; flex-direction: column; gap: 4px; padding: .95rem 0 0 clamp(44px, 4.5vw, 80px); visibility: hidden; opacity: 0; transform: translateX(-8px); transition: opacity .35s, transform .45s var(--ease), visibility 0s .35s; }
   .menu__item.is-active .menu__sub { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-  .menu__sub a { border: 0; border-radius: 0; padding: 2px 0; font-size: .95rem; line-height: 1.5; color: var(--dim); white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .3s, background-size .4s var(--ease); }
+  .menu__sub a { border: 0; border-radius: 0; align-self: flex-start; padding: 2px 0; font-size: 1.25rem; line-height: 1.5; color: var(--dim); white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .3s, background-size .4s var(--ease); }
   .menu__sub a:hover { color: #fff; background-size: 100% 1px; }
   .menu__media { display: block; grid-column: 2; grid-row: 1 / 3; position: relative; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.06); min-height: 420px; }
   .menu__media figure { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.4s var(--ease); }
