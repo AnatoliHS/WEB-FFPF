@@ -1,9 +1,8 @@
 {%- set S = stats[lang] -%}
-<section class="sheet sheet--sand tline" aria-labelledby="tline-title">
+<section class="sheet sheet--sand tline" aria-label="{{ S.title }}">
   <div class="wrap">
     <div class="tline__head">
       <div>
-        <span class="stamp reveal" id="tline-title">{{ S.title }}</span>
         <p class="tline__lead reveal">{{ S.lead | safe }}</p>
       </div>
       <a class="link reveal" href="{{ S.link.url }}">{{ S.link.label }} <span class="arr">→</span></a>

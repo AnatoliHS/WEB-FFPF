@@ -10,8 +10,7 @@ layout: base.njk
 <article class="sheet pad" style="padding-top:0">
   <header class="article-head">
     <a class="chip" href="{{ newsUrl }}">← {{ L.backToNews }}</a>
-    <div class="mt-m"><span class="stamp">{{ kind }}</span></div>
-    <h1 class="h1">{{ title }}</h1>
+    <h1 class="h1 mt-m">{{ title }}</h1>
     <div class="article-meta">
       <time datetime="{{ page.date | isoDate }}">{{ page.date | date(lang, L.dateFmt) }}</time>
       {%- if alt %}<a class="inline-link" href="{{ alt }}" lang="{{ 'en' if lang == 'fr' else 'fr' }}">{{ 'Read in English' if lang == 'fr' else 'Lire en français' }}</a>{% endif %}
@@ -37,8 +36,7 @@ layout: base.njk
 
     {%- if team %}
     <section class="mt-xl" aria-labelledby="team-h">
-      <span class="stamp">{{ 'L’équipe' if lang == 'fr' else 'The team' }}</span>
-      <h2 class="h3 mt-s" id="team-h">{{ 'Les membres de la mission' if lang == 'fr' else 'Mission members' }}</h2>
+      <h2 class="h3" id="team-h">{{ 'Les membres de la mission' if lang == 'fr' else 'Mission members' }}</h2>
       {%- if team[0].photo %}
       <div class="board mt-m" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
         {%- asyncEach m in team %}
@@ -58,9 +56,8 @@ layout: base.njk
     {%- endif %}
 
     {%- if gallery %}
-    <section class="mt-xl" aria-labelledby="gal-h">
-      <span class="stamp" id="gal-h">{{ L.photos }}</span>
-      <div class="gallery mt-m" style="columns:3 160px">
+    <section class="mt-xl" aria-label="{{ L.photos }}">
+      <div class="gallery" style="columns:3 160px">
         {%- asyncEach g in gallery %}
         <button data-lightbox="gal" data-full="{% imgUrl g, 480 %}" data-alt="{{ title }}">{% img g, "", "260px", "", "lazy", [300] %}</button>
         {%- endeach %}

@@ -6,26 +6,19 @@ alt: /about-us/
 ---
 {%- from "macros.njk" import video -%}
 {%- set hero = {
-  img: "camps/operating-room.jpg",
-  alt: "Une anesthésiste et des infirmières bénévoles en salle d’opération à l’hôpital Julia",
-  stamp: "Notre histoire",
+  img: "about/vision-crhp.webp",
+  alt: "Bénévoles, personnel et enfants réunis au CRHP de Jamkhed",
+  caption: "Bénévoles, personnel et enfants au Comprehensive Rural Health Project, Jamkhed",
+  pos: "50% 62%",
   title: "Qui <em>sommes-nous</em>.",
-  deck: "Depuis plus de 30 ans, la Fondation travaille avec des populations pauvres de l’Inde afin de briser le cycle de la pauvreté.",
-  chips: [
-    { label: "Notre histoire", url: "#histoire" },
-    { label: "Vision", url: "#vision" },
-    { label: "Les valeurs", url: "#valeurs" },
-    { label: "Partenariats", url: "#partenariat" },
-    { label: "Conseil d’administration", url: "#conseil" }
-  ]
+  deck: "Depuis plus de 30 ans, la Fondation travaille avec des populations pauvres de l’Inde afin de briser le cycle de la pauvreté."
 } -%}
 {% include "partials/phero.njk" %}
 
 <section class="sheet pad" id="histoire" aria-labelledby="histoire-title">
   <div class="wrap grid-2">
     <div class="sticky">
-      <span class="stamp reveal">Découvrez les moments clés</span>
-      <h2 class="h2 mt-m reveal" id="histoire-title">Notre <em>histoire</em>.</h2>
+      <h2 class="h2 reveal" id="histoire-title">Notre <em>histoire</em>.</h2>
       <div class="collage mt-l reveal" data-delay="1">
         <figure class="frame">{% img "about/school-students.webp", "Des élèves devant l’école", "(min-width: 860px) 28vw, 60vw" %}</figure>
         <figure class="frame">{% img "about/school-building.webp", "Le bâtiment de l’école à Azamgarh", "(min-width: 860px) 20vw, 40vw" %}</figure>
@@ -47,10 +40,9 @@ alt: /about-us/
 
 <section class="sheet sheet--sand pad" id="vision" aria-labelledby="vision-title">
   <div class="wrap grid-2 grid-2--center">
-    <figure class="frame frame--wide reveal">{% img "about/vision-crhp.webp", "Bénévoles, personnel et enfants réunis au CRHP de Jamkhed", "(min-width: 860px) 50vw, 100vw" %}</figure>
+    <figure class="frame frame--wide reveal">{% img "home/boy-village-road.jpg", "Un garçon debout sur un chemin de terre dans un village, au crépuscule", "(min-width: 860px) 50vw, 100vw" %}</figure>
     <div>
-      <span class="stamp reveal">Vision</span>
-      <h2 class="h2 mt-m reveal" id="vision-title">Outiller la communauté pour qu’elle <em>brise le cycle</em> elle-même.</h2>
+      <h2 class="h2 reveal" id="vision-title">Outiller la communauté pour qu’elle <em>brise le cycle</em> elle-même.</h2>
       <p class="lead mt-m reveal" style="max-width:52ch">Multiplier nos activités, année après année, grâce aux efforts exceptionnels des bénévoles que nous recrutons à travers le monde, afin d’augmenter notre impact auprès de la communauté de Jamkhed.</p>
       <p class="mt-s reveal muted" style="max-width:56ch">Notre objectif est d’outiller cette communauté afin qu’elle ait elle-même la capacité de briser le cycle de la pauvreté. À plus long terme, la Fondation souhaite étendre son action à l’échelle de l’Inde, des camps chirurgicaux vers la malnutrition et la santé mentale, avec ses partenaires du CRHP et de la Freedom from Poverty Foundation Trust.</p>
     </div>
@@ -60,8 +52,7 @@ alt: /about-us/
 <section class="sheet sheet--ink pad" id="valeurs" aria-labelledby="valeurs-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="stamp reveal">Les valeurs</span>
-      <h2 class="h2 mt-m reveal" id="valeurs-title">Ce qui nous <em>guide</em>.</h2>
+      <h2 class="h2 reveal" id="valeurs-title">Ce qui nous <em>guide</em>.</h2>
     </div>
     <div class="grid-4" style="gap:40px">
       <div class="value reveal"><span class="value__n">01</span><h3>Dignité</h3><p>Nous nous engageons à ce que ces familles obtiennent le respect et développent un sentiment de fierté et de réussite.</p></div>
@@ -75,8 +66,7 @@ alt: /about-us/
 <section class="sheet pad" id="partenariat" aria-labelledby="partner-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="stamp reveal">Partenariats</span>
-      <h2 class="h2 mt-m reveal" id="partner-title">Une présence permanente <em>sur le terrain</em>.</h2>
+      <h2 class="h2 reveal" id="partner-title">Une présence permanente <em>sur le terrain</em>.</h2>
     </div>
     <div class="grid-2">
       <div class="reveal">
@@ -115,8 +105,7 @@ alt: /about-us/
   <div class="wrap">
     <div class="section-head section-head--split">
       <div>
-        <span class="stamp reveal">Conseil d’administration</span>
-        <h2 class="h2 mt-m reveal" id="board-title">Tous <em>bénévoles</em>.</h2>
+        <h2 class="h2 reveal" id="board-title">Tous <em>bénévoles</em>.</h2>
       </div>
       <p class="lead reveal" style="max-width:40ch">La Fondation s’est dotée d’un conseil d’administration formé de professionnels bénévoles, tous réunis par la même passion : aider les plus démunis.</p>
     </div>

@@ -16,7 +16,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-hero__panel">
     <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i><i class="v2-orb v2-orb--deep"></i></div>
 
-    <p class="v2-eyebrow v2-in" style="--d:.1s"><span class="v2-dot"></span>Since 1988 · Montreal <span class="v2-arrow">→</span> Jamkhed, India</p>
 
     <h1 class="v2-hero__title" id="v2-title" aria-label="Breaking the cycle of poverty for the most disadvantaged.">
       <span aria-hidden="true">
@@ -39,9 +38,8 @@ extraJs: /assets/js/v2.js
 </header>
 
 <!-- ═════ Why we exist ═════ -->
-<section class="v2-sec v2-manifesto" id="v2-why" aria-labelledby="v2-why-title">
-  <div class="v2-wrap v2-split">
-    <div class="v2-label reveal"><span>01</span><h2 id="v2-why-title">Why we exist</h2></div>
+<section class="v2-sec v2-manifesto" id="v2-why" aria-label="Why we exist">
+  <div class="v2-wrap">
     <div>
       <p class="v2-fill" data-fill>The Freedom from Poverty Foundation is a non-profit committed to breaking the cycle of poverty. Through medical, educational and community-based initiatives, we empower families to create opportunities for <em>sustainable growth</em> and <em>independence</em>.</p>
       <div class="v2-manifesto__foot reveal">
@@ -62,7 +60,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-glow v2-glow--soft" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i></div>
   <div class="v2-wrap">
     <div class="v2-head">
-      <div class="v2-label reveal"><span>02</span><span>What we do</span></div>
       <h2 class="v2-h2 reveal" id="v2-do-title">Care beyond boundaries, <em>hope</em> within reach.</h2>
     </div>
 
@@ -110,7 +107,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-wrap">
     <div class="v2-head v2-head--row">
       <div>
-        <div class="v2-label reveal"><span>03</span><span>{{ S.title }}</span></div>
         <h2 class="v2-h2 reveal" id="v2-num-title">From one school to <em>thousands</em> of patients.</h2>
       </div>
       <p class="v2-lead reveal">{{ S.lead | safe }}</p>
@@ -157,7 +153,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i></div>
   <div class="v2-wrap v2-why__grid">
     <div class="v2-why__side">
-      <div class="v2-label reveal"><span>04</span><span>Why give with us</span></div>
       <h2 class="v2-h2 reveal" id="v2-give-title">Your gift goes <em>straight</em> to care.</h2>
     </div>
     <div class="v2-acc" data-acc>
@@ -188,7 +183,6 @@ extraJs: /assets/js/v2.js
       {% img "gala/gala-01.jpg", "27th Annual Gala poster — 14 November 2026, Le Châteaubriand", "(min-width: 900px) 34vw, 100vw" %}
     </button>
     <div class="v2-gala__body">
-      <div class="v2-label reveal"><span>05</span><span>Fundraising dinner</span></div>
       <h2 class="v2-h2 reveal" id="v2-gala-title">The <em>27th</em> Annual Gala.</h2>
       <p class="v2-lead reveal">An evening of regional cuisine, an open bar and dancing, and every contribution goes directly to future surgical and dental camps.</p>
       <dl class="v2-facts reveal">
@@ -209,7 +203,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-wrap">
     <div class="v2-head v2-head--row">
       <div>
-        <div class="v2-label reveal"><span>06</span><span>In the field</span></div>
         <h2 class="v2-h2 reveal" id="v2-film-title">See the work in <em>Jamkhed</em>.</h2>
       </div>
       <a class="v2-link reveal" href="{{ site.social.youtube }}" rel="noopener">More on YouTube <i>→</i></a>
@@ -228,7 +221,6 @@ extraJs: /assets/js/v2.js
   <div class="v2-wrap">
     <div class="v2-head v2-head--row">
       <div>
-        <div class="v2-label reveal"><span>07</span><span>{{ L.news }}</span></div>
         <h2 class="v2-h2 reveal" id="v2-news-title">Notes from the <em>field</em>.</h2>
       </div>
       <a class="v2-link reveal" href="/news/">{{ L.allNews }} <i>→</i></a>
@@ -254,7 +246,6 @@ extraJs: /assets/js/v2.js
 <section class="v2-sec v2-sec--tight" aria-labelledby="v2-help-title">
   <div class="v2-wrap">
     <div class="v2-head">
-      <div class="v2-label reveal"><span>08</span><span>Get involved</span></div>
       <h2 class="v2-h2 reveal" id="v2-help-title">It starts with <em>you</em>.</h2>
     </div>
     <div class="v2-ways">
@@ -281,19 +272,15 @@ extraJs: /assets/js/v2.js
 <section class="v2-cta" aria-labelledby="v2-cta-title">
   <div class="v2-cta__panel">
     <div class="v2-glow" aria-hidden="true"><i class="v2-orb v2-orb--warm"></i><i class="v2-orb v2-orb--mint"></i></div>
-    <div class="v2-wrap v2-cta__grid">
-      <div>
-        <div class="v2-label v2-label--light reveal"><span>{{ L.donate }}</span></div>
-        <h2 class="v2-cta__title reveal" id="v2-cta-title">Help someone walk, write and <em>work again</em>.</h2>
-        <p class="v2-cta__text reveal">{{ L.donatePitch }} <span>{{ L.taxReceipt }}</span></p>
-        <div class="v2-row reveal">
-          <a class="v2-btn v2-btn--glass" href="/get-involved/">Other ways to help <i>→</i></a>
-        </div>
-      </div>
-      <a class="v2-orbit reveal" data-delay="1" href="{{ site.donate }}" rel="noopener" aria-label="{{ L.donateNow }}">
-        <svg class="v2-orbit__ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="v2-circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text textLength="488" lengthAdjust="spacing"><textPath href="#v2-circ" textLength="488" lengthAdjust="spacing">Donate now · Make a difference · Donate now · Make a difference · </textPath></text></svg>
-        <span class="v2-orbit__core">{{ icon("heart") }}</span>
+    <div class="v2-wrap">
+      <h2 class="v2-cta__title reveal" id="v2-cta-title">Help someone walk, write and <em>work again</em>.</h2>
+      <p class="v2-cta__text reveal">{{ L.donatePitch }}</p>
+      <a class="v2-give reveal" href="{{ site.donate }}" rel="noopener">
+        <span class="v2-give__label">{{ L.donateNow }}</span>
+        <span class="v2-give__note">{{ L.taxReceipt }}</span>
+        <span class="v2-give__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
+      <a class="v2-cta__alt reveal" href="/get-involved/">Other ways to help <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

@@ -1,20 +1,30 @@
-{#- Inner-page header: type first, with an optional small framed photo.
-    Set `hero` = { img, alt, stamp, title, deck, chips: [{label,url}] } before including.
-    Only pass `img` for photos at least ~800px wide; the frame is at most 400px. -#}
-<header class="sheet phero{% if not hero.img %} phero--text{% endif %}">
-  <div class="phero__body">
-    <div>
-      {%- if hero.stamp %}<span class="stamp" data-load="1">{{ hero.stamp }}</span>{% endif %}
-      <h1 class="h1 phero__title" data-load="2">{{ hero.title | safe }}</h1>
-      {%- if hero.deck %}<p class="phero__deck" data-load="3">{{ hero.deck | safe }}</p>{% endif %}
-      {%- if hero.chips %}
-      <nav class="chips" data-load="4" aria-label="{{ 'Sur cette page' if lang == 'fr' else 'On this page' }}">
-        {%- for c in hero.chips %}<a class="chip" href="{{ c.url }}">{{ c.label }}</a>{% endfor %}
-      </nav>
-      {%- endif %}
-    </div>
-    {%- if hero.img %}
-    <figure class="phero__media" data-load="3">{% img hero.img, hero.alt or "", "(min-width: 860px) 400px, 320px", "", "eager", [400, 800] %}</figure>
-    {%- endif %}
+{#- Inner-page header: an editorial masthead on paper. Title and deck side by side, a wide photo underneath.
+    The title rises in word by word and the photo slides up from below, then drifts gently as the page scrolls.
+    Set `hero` = { img | embed, alt, caption, pos, title, deck } before including.
+    `embed` (an iframe URL, e.g. a map) takes the photo's place; `alt` then titles the iframe.
+    `pos` is an optional object-position for the crop (default "50% 50%").
+    `overlay` names a partial drawn over the photo (e.g. map labels); the photo then holds still and is never shifted.
+    Keep the photo markup inline: the async {% img %} shortcode cannot run inside a macro. -#}
+{%- set media = hero.img or hero.embed -%}
+{#- Set before the hero is drawn, so its parts start hidden from the first frame (no flash, no reverse transition).
+    Failsafe: if the site script never runs (no is-loaded after 4s), show everything. -#}
+<script>(function(r){r.classList.add('phero-js');setTimeout(function(){if(!r.classList.contains('is-loaded'))r.classList.add('phero-done')},4000)})(document.documentElement)</script>
+<header class="sheet phero{% if not media %} phero--text{% endif %}">
+  <div class="phero__head">
+    <h1 class="phero__title" data-split>{{ hero.title | safe }}</h1>
+    {%- if hero.deck %}<p class="phero__deck">{{ hero.deck | safe }}</p>{% endif %}
   </div>
+  {%- if media %}
+  <figure class="phero__shot">
+    <div class="phero__frame{% if hero.embed %} phero__frame--embed{% endif %}{% if hero.overlay %} phero__frame--overlay{% endif %}" style="--pos: {{ hero.pos or '50% 50%' }}">
+      {%- if hero.embed %}
+      <iframe src="{{ hero.embed }}" title="{{ hero.alt }}" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {%- else %}
+      {% img hero.img, hero.alt or "", "(min-width: 1400px) 1360px, 96vw", "", "eager", [800, 1400, 2200] %}
+      {%- endif %}
+      {%- if hero.overlay %}{% set fr = hero.fr %}{% include hero.overlay %}{% endif %}
+    </div>
+    {%- if hero.caption %}<figcaption class="phero__cap">{{ hero.caption | safe }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
 </header>

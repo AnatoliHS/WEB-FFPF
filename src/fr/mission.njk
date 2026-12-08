@@ -8,25 +8,15 @@ alt: /mission/
 {%- set hero = {
   img: "camps/surgical-camp.webp",
   alt: "Des chirurgiens et infirmières bénévoles en salle d’opération",
-  stamp: "Missions",
   title: "Nous faisons une <em>différence</em>.",
-  deck: "Chaque année, des chirurgiens, dentistes, anesthésistes, infirmières et ergothérapeutes bénévoles se rendent en Inde, à leurs frais, pour soigner des patients qui n’auraient personne d’autre.",
-  chips: [
-    { label: "2025", url: "#camps-2025" },
-    { label: "2024", url: "#camps-2024" },
-    { label: "2023", url: "#camps-2023" },
-    { label: "2020", url: "#camps-2020" },
-    { label: "Depuis 1988", url: "#historique" },
-    { label: "Patients parrainés", url: "/fr/parrainage/" }
-  ]
+  deck: "Chaque année, des chirurgiens, dentistes, anesthésistes, infirmières et ergothérapeutes bénévoles se rendent en Inde, à leurs frais, pour soigner des patients qui n’auraient personne d’autre."
 } -%}
 {% include "partials/phero.njk" %}
 
 <section class="sheet pad" id="passees" aria-labelledby="past-title">
   <div class="wrap">
     <div class="section-head">
-      <span class="stamp reveal">Missions passées</span>
-      <h2 class="h2 mt-m reveal" id="past-title">Voici nos équipes <em>en action</em>.</h2>
+      <h2 class="h2 reveal" id="past-title">Voici nos équipes <em>en action</em>.</h2>
     </div>
 
     <article class="camp" id="camps-2025">
@@ -35,7 +25,6 @@ alt: /mission/
         <figure class="frame frame--wide mt-m">{% img "camps/dental-camp-2.webp", "Des dentistes bénévoles soignant un patient", "(min-width: 860px) 45vw, 100vw" %}</figure>
       </div>
       <div class="reveal" data-delay="1">
-        <span class="stamp">Janvier 2025</span>
         <h3 class="camp__title">Camp dentaire Subhash Khanna et camp Sanmukh et Narinder Singh</h3>
         <div class="camp__text">
           <p>En janvier 2025, le camp dentaire Subhash Khanna et le camp Sanmukh et Narinder Singh ont eu un impact remarquable sur leurs communautés.</p>
@@ -51,7 +40,6 @@ alt: /mission/
         <div class="mt-m">{{ video("XtDvWp_1qS0", "FFPF — camp chirurgical Dwivedi-Sareen", lang) }}</div>
       </div>
       <div class="reveal" data-delay="1">
-        <span class="stamp">Cinq camps</span>
         <h3 class="camp__title">Cinq camps médicaux à travers l’Inde.</h3>
         <div class="camp__text">
           <p>En 2024, cinq camps médicaux ont été réalisés auprès de communautés mal desservies. En février, le <strong>camp chirurgical Dwivedi-Sareen</strong> a offert des interventions qui changent une vie, en même temps que le <strong>camp dentaire Subhash Khanna</strong>. En mars, le <strong>camp Sanmukh et Narinder Singh</strong> a offert des soins de santé complets.</p>
@@ -74,7 +62,6 @@ alt: /mission/
         <div class="mt-m">{{ video("3-AZPCGxVJI", "Merci M. Suvagya Vasishta Arva pour votre soutien", lang) }}</div>
       </div>
       <div class="reveal" data-delay="1">
-        <span class="stamp">Février 2023</span>
         <h3 class="camp__title">Mission Suyagya Vasishta Arya 2023</h3>
         <div class="camp__text">
           <p>Grâce aux fonds amassés lors du souper-bénéfice de novembre 2022, trois missions humanitaires de chirurgie ont été réalisées. Nos camps de chirurgie ont repris cette année après deux ans d’arrêt dû à la COVID-19. En février, 11 professionnels de la grande région de Montréal se sont rendus à Jamkhed, en Inde.</p>
@@ -104,7 +91,6 @@ alt: /mission/
         <figure class="frame mt-m" style="aspect-ratio:4/3">{% img "camps/hand-surgery.webp", "Un chirurgien bénévole pratiquant une chirurgie de la main", "(min-width: 860px) 45vw, 100vw" %}</figure>
       </div>
       <div class="reveal" data-delay="1">
-        <span class="stamp">Février 2020</span>
         <h3 class="camp__title">La mission Subhash Khanna à Jamkhed</h3>
         <div class="camp__text">
           <p>La Fondation a permis la réalisation d’une mission humanitaire, la mission Subhash Khanna, dans le village de Jamkhed en 2020. Seize professionnels de Montréal ont été envoyés en février, ainsi qu’une équipe d’Australie composée d’un orthopédiste et d’un agent de communication, ce qui a permis de procéder à <strong>64 chirurgies</strong>, majoritairement orthopédiques.</p>
@@ -122,8 +108,7 @@ alt: /mission/
   <div class="wrap">
     <div class="section-head section-head--split">
       <div>
-        <span class="stamp reveal">1988 – 2018</span>
-        <h2 class="h2 mt-m reveal" id="tl-title">Les <em>débuts</em>.</h2>
+        <h2 class="h2 reveal" id="tl-title">Les <em>débuts</em>.</h2>
       </div>
       <p class="lead reveal" style="max-width:40ch">De l’école de Barhiya aux premières missions chirurgicales : trente ans de travail auprès des communautés.</p>
     </div>
@@ -142,11 +127,10 @@ alt: /mission/
   </div>
 </section>
 
-<section class="sheet sheet--sand pad" aria-labelledby="thanks-title">
+<section class="sheet sheet--sand pad" aria-label="Merci à tous les professionnels">
   <div class="wrap grid-2 grid-2--center">
     <div>
-      <span class="stamp reveal" id="thanks-title">Merci à tous les professionnels</span>
-      <blockquote class="quote mt-m reveal">Aux patients qui nous ont confié leurs soins, et aux bénévoles et professionnels qui ont généreusement donné leur temps et leur expertise : votre compassion et votre dévouement sont les véritables piliers de la guérison.</blockquote>
+      <blockquote class="quote reveal">Aux patients qui nous ont confié leurs soins, et aux bénévoles et professionnels qui ont généreusement donné leur temps et leur expertise : votre compassion et votre dévouement sont les véritables piliers de la guérison.</blockquote>
     </div>
     <figure class="frame frame--tall reveal" data-delay="1">{% img "home/team-jamkhed.webp", "L’équipe médicale bénévole à l’hôpital Julia", "(min-width: 860px) 45vw, 100vw" %}</figure>
   </div>

@@ -67,7 +67,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("year", (d) => new Date(d).getUTCFullYear());
   eleventyConfig.addFilter("byYear", (arr, y) => (arr || []).filter((p) => new Date(p.date).getUTCFullYear() == y));
   eleventyConfig.addFilter("num", (n, lang = "en") => new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA").format(n));
-  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("excerpt", (html = "", n = 180) => {
     const text = String(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();

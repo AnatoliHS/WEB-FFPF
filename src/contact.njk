@@ -4,27 +4,30 @@ description: Contact the Freedom From Poverty Foundation, 1333 Stravinski Avenue
 permalink: /contact/
 alt: /fr/nous-joindre/
 ---
-<header class="sheet" style="padding:150px 0 clamp(48px,6vw,80px)">
-  <div class="wrap">
-    <span class="stamp" data-load="1">Contact</span>
-    <h1 class="display mt-m" data-load="2" style="font-size:clamp(2.8rem,7vw,6rem)">Let’s <em>talk</em>.</h1>
-    <p class="lead mt-m" data-load="3">Questions about volunteering, the gala, sponsorship or a donation? We’d love to hear from you.</p>
-  </div>
-</header>
+{%- set hero = {
+  img: "contact/map2.png",
+  overlay: "partials/contact-map.njk",
+  pos: "50% 50%",
+  alt: "Map: 1333 Stravinski Avenue, Brossard",
+  caption: "1333 Stravinski Avenue, Brossard, QC · <a href=\"" + site.address.map + "\" rel=\"noopener\">Get directions ↗</a>",
+  title: "Contact <em>us</em>.",
+  deck: "Questions about volunteering, the gala, sponsorship or a donation? Call, write or visit us in Brossard."
+} -%}
+{% include "partials/phero.njk" %}
+{% set fr = false %}{% include "partials/contact-form.njk" %}
 
 <section class="sheet pad" aria-label="Contact details">
-  <div class="wrap grid-2">
-    <dl class="contact-list reveal">
-      <div><dt>Address</dt><dd><address>{{ site.name }}<br>{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.region }} {{ site.address.postal }}</address><a class="small" href="{{ site.address.map }}" rel="noopener" style="display:inline-block;margin-top:8px">Get directions ↗</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+  <div class="wrap contact-grid">
+    <div class="reach reveal">
+      <a href="tel:{{ site.phoneHref }}"><small>Call</small><b>{{ site.phone }}</b><i aria-hidden="true">↗</i></a>
+      <a href="mailto:{{ site.email }}"><small>Write</small><b>{{ site.email | replace('@', '@<wbr>') | safe }}</b><i aria-hidden="true">↗</i></a>
+    </div>
+    <dl class="contact-list reveal" data-delay="1">
+      <div><dt>Address</dt><dd><address>{{ site.name }}<br>{{ site.address.street }}<br>{{ site.address.city }}, {{ site.address.region }} {{ site.address.postal }}</address></dd></div>
       <div><dt>Hours</dt><dd>Monday to Friday: 9:00 am – 5:00 pm<br>Saturday and Sunday: 11:00 am – 4:00 pm</dd></div>
       <div><dt>Follow</dt><dd><a href="{{ site.social.facebook }}" rel="noopener">Facebook</a> · <a href="{{ site.social.instagram }}" rel="noopener">Instagram</a> · <a href="{{ site.social.youtube }}" rel="noopener">YouTube</a></dd></div>
       <div><dt>Charity</dt><dd>{{ site.legalName }}<br><span class="muted small">CRA registration # {{ site.cra }}</span></dd></div>
     </dl>
-    <div class="map reveal" data-delay="1">
-      <iframe src="{{ site.address.embed }}" title="Map: 1333 Stravinski Avenue, Brossard" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
   </div>
 </section>
 

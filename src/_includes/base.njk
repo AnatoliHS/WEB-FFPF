@@ -74,21 +74,26 @@
   <a class="skip" href="#main">{{ L.skip }}</a>
 
   {%- if pageClass == "home" %}
-  <div class="intro2" id="intro2" aria-hidden="true">
-    <div class="intro2__panel">
-      <div class="intro2__light v2-glow"><i class="v2-orb v2-orb--mint"></i><i class="v2-orb v2-orb--clay"></i><i class="v2-orb v2-orb--deep"></i></div>
-      <span class="intro2__est">{{ 'Depuis 1988' if lang == 'fr' else 'Est. 1988' }}</span>
-      <span class="intro2__brand"><img src="/assets/brand/ffpf-mark-192.png" alt="" width="40" height="40"><span>Freedom From<br>Poverty Foundation</span></span>
-      <p class="intro2__words">
-        <span class="intro2__we">{{ 'Nous' if lang == 'fr' else 'We' }}</span>
-        <span class="intro2__ticker"><span class="intro2__reel">
-          {%- if lang == 'fr' %}<span>soignons</span><span>éduquons</span><span>bâtissons</span><span>accompagnons</span>
-          {%- else %}<span>heal</span><span>teach</span><span>build</span><span>care</span>{% endif -%}
-        </span></span>
-      </p>
-      <div class="intro2__bar"><i></i></div>
-      <div class="intro2__notch"><span class="intro2__count">00</span></div>
-    </div>
+  {#- Mark loader: drops of the logo red gather into the logo, its hands reach, the page opens from inside it.
+      Drawn and timed by ffpf.js; styles under "Intro loader" in ffpf.css. -#}
+  <div class="intro3" id="intro3" aria-hidden="true">
+    <svg class="intro3__svg" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <filter id="intro3-goo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
+        <filter id="intro3-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#12302F" flood-opacity=".18"/></filter>
+        <clipPath id="intro3-text"><polygon points="0,0 192,0 192,72 0,72"/></clipPath>
+        <clipPath id="intro3-left"><polygon points="0,98 101,98 101,192 0,192"/></clipPath>
+        <clipPath id="intro3-right"><polygon points="84,72 192,72 192,165 106,165 101,98 84,98"/></clipPath>
+      </defs>
+      <g class="intro3__goo" filter="url(#intro3-goo)"></g>
+      <rect class="intro3__sq" filter="url(#intro3-shadow)" opacity="0"/>
+      <g class="intro3__mark">
+        <g data-part="text"><image href="/assets/brand/ffpf-mark-white.png" width="192" height="192" clip-path="url(#intro3-text)"/></g>
+        <g data-part="left"><image href="/assets/brand/ffpf-mark-white.png" width="192" height="192" clip-path="url(#intro3-left)"/></g>
+        <g data-part="right"><image href="/assets/brand/ffpf-mark-white.png" width="192" height="192" clip-path="url(#intro3-right)"/></g>
+      </g>
+      <text class="intro3__name" x="0" y="112" text-anchor="middle">{{ site.nameFr if lang == 'fr' else site.name }}</text>
+    </svg>
   </div>
   {%- endif %}
 
@@ -108,11 +113,11 @@
 
   <div class="menu" id="menu" aria-hidden="true">
     <ul class="menu__list" role="list">
-      <li class="menu__item" data-key="0"><div class="menu__row"><a class="menu__link" href="{{ homeUrl }}"><small>00</small><span>{{ L.home }}</span></a></div></li>
+      <li class="menu__item" data-key="0"><div class="menu__row"><a class="menu__link" href="{{ homeUrl }}"><span>{{ L.home }}</span></a></div></li>
       {%- for item in links %}
       <li class="menu__item{% if item.children %} has-children{% endif %}" data-key="{{ loop.index }}">
         <div class="menu__row">
-          <a class="menu__link" href="{{ item.url }}"><small>{{ loop.index | pad2 }}</small><span>{{ item.label }}</span></a>
+          <a class="menu__link" href="{{ item.url }}"><span>{{ item.label }}</span></a>
           {%- if item.children %}<button class="menu__toggle" type="button" aria-expanded="false" aria-controls="menu-sub-{{ loop.index }}" aria-label="{{ item.label }}: {{ 'sections' if lang == 'en' else 'rubriques' }}"><i aria-hidden="true"></i></button>{% endif %}
         </div>
         {%- if item.children %}
@@ -183,7 +188,7 @@
         <span>© <span data-year>{{ build.year }}</span> {{ site.name }} · {{ site.legalName }}</span>
         <span>{{ L.registered }} · {{ L.craLabel }} {{ site.cra }}</span>
       </div>
-      <div class="footer__word" aria-hidden="true">Freedom from poverty</div>
+      <div class="footer__word" aria-hidden="true">Freedom From Poverty Foundation</div>
     </div>
   </footer>
 

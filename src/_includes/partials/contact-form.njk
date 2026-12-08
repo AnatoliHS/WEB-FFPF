@@ -1,0 +1,55 @@
+{#- Contact form, under the map on the contact pages. Set `fr` to true for French.
+    Where it sends: site.contactForm.endpoint (site.json). Any service that takes a form POST and answers JSON
+    (Formspree, Web3Forms, a Cloudflare Pages Function) fits. While the endpoint is empty the form says so
+    and points to email and phone, rather than pretending to send. -#}
+{%- set t = {
+  title: "Écrivez-nous un <em>message</em>." if fr else "Send us a <em>message</em>.",
+  lead: "Une question sur le bénévolat, le gala, le parrainage ou un don? Laissez-nous un mot et un membre de l’équipe vous répondra par courriel." if fr else "Questions about volunteering, the gala, sponsorship or a donation? Leave us a note and a member of the team will reply by email.",
+  name: "Nom" if fr else "Name",
+  email: "Courriel" if fr else "Email",
+  phone: "Téléphone (facultatif)" if fr else "Phone (optional)",
+  topic: "Sujet" if fr else "Topic",
+  message: "Message",
+  send: "Envoyer" if fr else "Send message",
+  topics: ["Question générale", "Bénévolat", "Gala", "Parrainage", "Don"] if fr else ["General question", "Volunteering", "Gala", "Sponsorship", "Donation"],
+  sending: "Envoi en cours…" if fr else "Sending…",
+  sent: "Merci. Votre message a bien été envoyé." if fr else "Thank you. Your message has been sent.",
+  failed: "Le message n’a pas pu être envoyé. Écrivez-nous à " if fr else "The message could not be sent. Please write to ",
+  offline: "Le formulaire n’est pas encore relié. Écrivez-nous à " if fr else "This form is not connected yet. Please write to ",
+  orcall: " ou appelez le " if fr else " or call ",
+  invalid: "Veuillez remplir les champs indiqués." if fr else "Please fill in the marked fields."
+} -%}
+<section class="sheet sheet--sand pad" aria-labelledby="form-title">
+  <div class="wrap cform">
+    <div class="cform__intro reveal">
+      <h2 class="h2" id="form-title">{{ t.title | safe }}</h2>
+      <p class="lead">{{ t.lead }}</p>
+    </div>
+    <form class="cform__form reveal" data-delay="1" action="{{ site.contactForm.endpoint }}" method="POST" novalidate
+          data-sending="{{ t.sending }}" data-sent="{{ t.sent }}" data-failed="{{ t.failed }}" data-offline="{{ t.offline }}" data-orcall="{{ t.orcall }}" data-invalid="{{ t.invalid }}"
+          data-email="{{ site.email }}" data-phone="{{ site.phone }}">
+      <input type="hidden" name="_subject" value="{{ 'Message du site FFPF' if fr else 'FFPF website message' }}">
+      <input type="hidden" name="language" value="{{ 'fr' if fr else 'en' }}">
+      <div class="cform__trap" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset class="cform__topics">
+        <legend>{{ t.topic }}</legend>
+        {%- for topic in t.topics %}
+        <label class="cform__chip"><input type="radio" name="topic" value="{{ topic }}"{% if loop.first %} checked{% endif %}><span>{{ topic }}</span></label>
+        {%- endfor %}
+      </fieldset>
+
+      <div class="cform__row">
+        <div class="cform__field"><label for="cf-name">{{ t.name }}</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div class="cform__field"><label for="cf-email">{{ t.email }}</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      </div>
+      <div class="cform__field"><label for="cf-phone">{{ t.phone }}</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="cform__field"><label for="cf-message">{{ t.message }}</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+
+      <div class="cform__foot">
+        <button class="btn btn--red" type="submit">{{ t.send }} <span class="arr">→</span></button>
+        <p class="cform__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>

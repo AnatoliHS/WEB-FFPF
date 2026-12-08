@@ -5,12 +5,13 @@ permalink: /news/
 alt: /fr/nouvelles/
 ---
 {%- set L = i18n[lang] -%}
-<header class="sheet" style="padding:150px 0 clamp(48px,6vw,80px)">
-  <div class="wrap">
-    <span class="stamp" data-load="1">{{ L.news }}</span>
-    <h1 class="display mt-m" data-load="2" style="font-size:clamp(2.8rem,7vw,6rem)">Notes from the <em>field</em>.</h1>
-    <p class="lead mt-m" data-load="3">Camp diaries from Jamkhed, fundraising dinners and updates, since 2018.</p>
-  </div>
-</header>
+{%- set hero = {
+  img: "camps/dental-camp-2.webp",
+  alt: "Volunteer dentists treating a patient during the dental camp",
+  caption: "Volunteer dentists at work during a dental camp",
+  title: "Notes from the <em>field</em>.",
+  deck: "Camp diaries from Jamkhed, fundraising dinners and updates, since 2018."
+} -%}
+{% include "partials/phero.njk" %}
 {% include "partials/news-list.njk" %}
 {% include "partials/donate-cta.njk" %}

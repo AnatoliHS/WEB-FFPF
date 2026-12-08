@@ -1,0 +1,41 @@
+{#- Labels for the contact-page map (photos/contact/map2.png, 1750×899), drawn over it in the image's own pixels.
+    The illustration is not a survey: the roads are matched to the real network around 1333 Stravinski
+    (A-15 along the shore, A-10 south-east from the bridge, Taschereau, Rome, Rivard, Grande Allée, A-30).
+    slice + the img's object-fit: cover (centred) keep labels on their roads at every crop.
+    Set `fr` to true for French labels. Minor labels and the card drop out on small screens (see .cmap in ffpf.css).
+    If the image changes, regenerate assets/map-frost.jpg from it (440px wide) and re-place every coordinate. -#}
+{%- set cw = 430 if fr else 418 -%}
+{%- set cx = 648 - cw -%}
+<svg class="cmap" viewBox="0 0 1750 899" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g class="cmap__lbl">
+    <text class="cmap__water" x="300" y="480">{{ "Fleuve Saint-Laurent" if fr else "St. Lawrence River" }}</text>
+    <text x="370" y="162" transform="rotate(6.5 370 162)">{{ "Pont Samuel-De Champlain" if fr else "Samuel De Champlain Bridge" }}</text>
+    <text x="1655" y="580" transform="rotate(3 1655 580)">Boul. de Rome</text>
+    <text x="796" y="318" transform="rotate(-67 796 318)">Boul. Taschereau</text>
+    <text class="cmap__minor" x="1276" y="139" transform="rotate(-41 1276 139)">Grande Allée</text>
+    <text class="cmap__minor" x="866" y="652" transform="rotate(-71 866 652)">Boul. Rivard</text>
+  </g>
+  <g class="cmap__shield"><rect x="605" y="405" width="46" height="30" rx="6"/><text x="628" y="426">15</text></g>
+  <g class="cmap__shield"><rect x="1137" y="352" width="46" height="30" rx="6"/><text x="1160" y="373">10</text></g>
+  <g class="cmap__shield cmap__minor"><rect x="1519" y="665" width="46" height="30" rx="6"/><text x="1542" y="686">30</text></g>
+  <circle class="cmap__pulse" cx="715" cy="292" r="22"/>
+  <circle class="cmap__pin" cx="715" cy="292" r="12"/>
+  {#- frosted-glass card: backdrop-filter does not reach inside SVG, so the glass is a blurred copy of the map (assets/map-frost.jpg, a small static copy: an async shortcode here blanks the include) clipped to the card -#}
+  <defs>
+    <clipPath id="cmap-glass"><rect x="{{ cx }}" y="200" width="{{ cw }}" height="92" rx="18"/></clipPath>
+    <filter id="cmap-frost" filterUnits="userSpaceOnUse" x="{{ cx - 40 }}" y="160" width="{{ cw + 80 }}" height="172"><feGaussianBlur stdDeviation="14"/><feColorMatrix type="saturate" values="1.25"/></filter>
+    <linearGradient id="cmap-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></linearGradient>
+  </defs>
+  <path class="cmap__lead" d="M706 286 L648 262"/>
+  <g class="cmap__card">
+    <rect class="cmap__shadow" x="{{ cx }}" y="200" width="{{ cw }}" height="92" rx="18"/>
+    <g clip-path="url(#cmap-glass)">
+      <image href="/assets/map-frost.jpg" x="0" y="0" width="1750" height="899" preserveAspectRatio="none" filter="url(#cmap-frost)"/>
+      <rect x="{{ cx }}" y="200" width="{{ cw }}" height="92" fill="url(#cmap-sheen)"/>
+    </g>
+    <rect class="cmap__edge" x="{{ cx + 0.75 }}" y="200.75" width="{{ cw - 1.5 }}" height="90.5" rx="17.25"/>
+    <circle class="cmap__dot" cx="{{ cx + 28 }}" cy="232" r="6"/>
+    <text class="cmap__name" x="{{ cx + 46 }}" y="239">{{ "Fondation Libération de la pauvreté" if fr else "Freedom From Poverty Foundation" }}</text>
+    <text class="cmap__addr" x="{{ cx + 46 }}" y="268">{{ "1333, avenue Stravinski · Brossard" if fr else "1333 Stravinski Avenue · Brossard" }}</text>
+  </g>
+</svg>
