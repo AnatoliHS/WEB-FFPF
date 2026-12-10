@@ -129,6 +129,8 @@
   .js .v2-hero__foot { border-top-color: transparent; background: linear-gradient(var(--cream-line), var(--cream-line)) top left / 0 1px no-repeat; transition: background-size 1.6s var(--ease-io) 1s; }
   .js.is-loaded .v2-hero__foot { background-size: 100% 1px; }
 }
+/* phones: a lighter blur, so the rise stays smooth on mobile GPUs */
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) { .js .v2-w { filter: blur(6px); will-change: transform, opacity, filter; } }
 @keyframes v2-word { to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes v2-fade { to { opacity: 1; transform: none; } }
 

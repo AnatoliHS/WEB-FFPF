@@ -8,8 +8,14 @@
     let i = 0;
     const walk = (node) => [...node.childNodes].forEach((n) => {
       if (n.nodeType === 3) {
+        let text = n.textContent;
+        /* punctuation right after an element (the "." after </em>) joins that element's last word,
+           so it can never wrap onto a line of its own */
+        const lead = text.match(/^[.,;:!?…»”’)]+/), prev = n.previousSibling;
+        const last = lead && prev && prev.nodeType === 1 ? [...prev.querySelectorAll('.w > span')].pop() : null;
+        if (last) { const p = document.createElement('span'); p.className = 'p'; p.textContent = lead[0]; last.appendChild(p); text = text.slice(lead[0].length); }
         const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((part) => {
+        text.split(/(\s+)/).forEach((part) => {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
           const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++);
@@ -22,6 +28,9 @@
     walk(h);
     [...h.querySelectorAll('.w')].forEach((w) => w.setAttribute('aria-hidden', 'true'));
     h.classList.add('is-split');
+    /* once the last word has risen, drop the masks (nothing is clipped at rest) */
+    const words = h.querySelectorAll('.w > span'), lastWord = words[words.length - 1];
+    if (lastWord) lastWord.addEventListener('transitionend', (e) => { if (e.target === lastWord) h.classList.add('is-risen'); });
   });
   /* the hero photo slides up when it is on screen (immediately if it already is) */
   document.querySelectorAll('.phero__shot').forEach((el) => {
