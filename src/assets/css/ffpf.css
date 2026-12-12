@@ -71,6 +71,8 @@ table { border-collapse: collapse; width: 100%; }
 /* ── Type ──────────────────────────────────────────────────── */
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
 em, .em { font-style: italic; color: var(--red); }
+/* titles and display-size statements: the accent word is upright, set apart by colour only */
+:is(h1, h2, h3, h4) em, .v2-fill em, .v2-tile__big em, .tline__lead em { font-style: normal; }
 .on-dark em, .sheet--ink em, .sheet--photo em { color: var(--marigold); }
 .sheet--red em { color: var(--paper); }
 .display { font-size: clamp(2.6rem, 6.6vw, 6.4rem); line-height: 0.98; letter-spacing: -0.035em; }
@@ -664,8 +666,6 @@ h1.display { font-family: var(--display); font-weight: 600; letter-spacing: -0.0
 
 .article-head { padding: 150px var(--gutter) 0; max-width: 1100px; margin-inline: auto; }
 .article-head .h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin-top: 20px; max-width: 20ch; font-family: var(--display); font-weight: 600; letter-spacing: -0.05em; line-height: .98; }
-/* headline italic words: the same Geist, slanted */
-.phero__title em, h1.display em, .article-head .h1 em, .v2-hero__title em { font-style: italic; padding-right: .06em; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; color: var(--ink-mute); font-size: .95rem; }
 .article-cover { margin: clamp(32px, 5vw, 64px) auto 0; max-width: 1240px; padding-inline: var(--gutter); }
 .article-cover { display: flex; justify-content: center; }
