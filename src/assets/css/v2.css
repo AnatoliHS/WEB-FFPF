@@ -115,9 +115,14 @@
 .v2-notch::before { right: 0; top: calc(var(--notch) * -1); }
 .v2-notch::after { left: calc(var(--notch) * -1); bottom: 0; }
 .v2-notch__btn { display: grid; place-items: center; width: 100px; height: 100px; margin: calc(var(--inset)) 0 0 calc(var(--inset)); border-radius: 50%; background: var(--deep); color: var(--cream); transition: background .4s, transform .6s var(--ease); }
-.v2-notch__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: nudge 2.4s var(--ease) infinite; }
-.v2-notch:hover .v2-notch__btn { background: var(--red); transform: rotate(-8deg); }
-@keyframes nudge { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+/* two identical arrows, one a full window (56 units) above the other: the first leaves at the bottom as the
+   second arrives from the top, then it rests. The mask fades them at the edges, clear of the resting arrow. */
+.v2-notch__btn svg { width: 36px; height: 56px; overflow: hidden; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--ease);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.v2-notch__btn g { animation: notch-fall 3.2s var(--ease-io) infinite; }
+.v2-notch:hover .v2-notch__btn { background: var(--red); }
+.v2-notch:hover .v2-notch__btn svg { transform: translateY(4px); }
+@keyframes notch-fall { 0%, 55% { transform: translateY(0); } 100% { transform: translateY(56px); } }
 
 /* entrance: words rise out of a soft blur; the rest fades up */
 @media (prefers-reduced-motion: no-preference) {
@@ -335,6 +340,7 @@
   .v2-hero__cta { padding-right: 84px; }
   .v2-notch { width: 96px; height: 96px; }
   .v2-notch__btn { width: 76px; height: 76px; }
+  .v2-notch__btn svg { width: 28px; height: 44px; }
   .v2-bento { grid-template-columns: 1fr; grid-template-areas: "c" "a" "b" "d" "e" "f"; }
   .v2-tile--photo { min-height: 340px; }
   .v2-facts { grid-template-columns: 1fr; }
@@ -344,7 +350,7 @@
   .v2-films .video:last-child { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v2-orb, .v2-tile__shape--star, .v2-notch__btn svg { animation: none; }
+  .v2-orb, .v2-tile__shape--star, .v2-notch__btn g { animation: none; }
 }
 
 /* short phones: tighten the hero so it still fits one screen */
